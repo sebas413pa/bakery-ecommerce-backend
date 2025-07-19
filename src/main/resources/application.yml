@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: ${WMS_NAME}
+  banner:
+    location: classpath:/banner/wmsbanner
+  datasource:
+    url: jdbc:mariadb://${WMS_MARIADB_HOST}:${WMS_MARIADB_PORT}/${WMS_MARIADB_NAME}
+    username: ${WMS_MARIADB_USERNAME}
+    password: ${WMS_MARIADB_PASSWORD}
+    driver-class-name=org: org.mariadb.jdbc.Driver
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui
+    operationsSorter: method
