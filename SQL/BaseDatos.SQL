@@ -1,5 +1,5 @@
-﻿-- Fecha creación: 19/07/2025
--- Modificado para MariaDB: 26/07/2025
+-- Fecha creación: 19/07/2025
+-- MariaDB: 26/07/2025
 
 -- Tabla Cliente
 CREATE TABLE Cliente (
