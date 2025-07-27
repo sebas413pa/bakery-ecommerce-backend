@@ -31,7 +31,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package org.wms.config.auth;
 
 import java.util.ArrayList;
+
 import lombok.RequiredArgsConstructor;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpHeaders;
@@ -44,6 +46,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
 import org.wms.core.system.SysSettings;
 import org.wms.model.auth.Token;
 import org.wms.repository.auth.TokenRepository;
@@ -51,6 +54,7 @@ import static org.wms.core.system.Checks.*;
 import static org.wms.core.system.APIUtil.*;
 
 /**
+ * Clase encargada de gestionar las configuraciones de seguridad de spring.
  *
  * @author wil
  */
@@ -59,11 +63,21 @@ import static org.wms.core.system.APIUtil.*;
 @RequiredArgsConstructor
 @EnableMethodSecurity
 public class SecurityConfig {
-    
+    /** Filtro de autenticación*/
     private final JwtAuthFilter jwtAuthFilter;
+    /** Proveedpr de autenficaciones (sesiones). */
     private final AuthenticationProvider authenticationProvider;
+    /** Repositorio de tokens. */
     private final TokenRepository tokenRepository;
     
+    /**
+     * Método encargado de aplicar los filtros para cada petición HTTP.
+     *
+     * @param http un objeto http
+     * @return el filtro de seguridad
+     *
+     * @throws Exception si ocurre un error
+     */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         var patterns = new ArrayList<String>();
@@ -104,6 +118,11 @@ public class SecurityConfig {
         return http.build();
     }
     
+    /**
+     * Método encargado de cerrar una sesión activa.
+     *
+     * @param token el token de la sesión
+     */
     private void logout(String token) {
         if (! checkBearer(token)) {
             throw new IllegalArgumentException("Ivalid Token");

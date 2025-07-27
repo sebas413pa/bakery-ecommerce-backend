@@ -32,18 +32,32 @@ package org.wms.repository.auth;
 
 import java.util.List;
 import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+
 import org.wms.model.auth.Token;
 
 /**
- *
+ * El repositorio para la tabla {@link Token} con JPA.
+ * 
  * @author wil
  */
 @Repository
-public interface TokenRepository extends JpaRepository<Token, Long> {
-    
+public interface TokenRepository extends JpaRepository<Token, Long> {    
+    /**
+     * Busca los tokens que aún no han expirado o revocado (todos).
+     *
+     * @param id el id del token
+     * @return lista de tokens activos
+     */
     List<Token> findAllValidIsFalseOrRevokedIsFalseByUserId(Long id);
     
+    /**
+     * Devuelve un token en específico.
+     * 
+     * @param token el token
+     * @return el token
+     */
     Optional<Token> findByToken(String token);
 }

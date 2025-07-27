@@ -31,6 +31,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package org.wms.model.auth;
 
 /**
+ * Un DTO para los datos de regitros de nuevos usuarios.
  *
  * @author wil
  */

@@ -31,37 +31,60 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package org.wms.service.auth;
 
 import java.util.List;
+
 import lombok.RequiredArgsConstructor;
+
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
 import org.wms.model.auth.LoginRequest;
 import org.wms.model.auth.RegisterRequest;
 import org.wms.model.auth.Token;
 import org.wms.model.auth.TokenResponse;
 import org.wms.model.auth.User;
+
 import org.wms.repository.auth.RoleRepository;
 import org.wms.repository.auth.TokenRepository;
 import org.wms.repository.auth.UserRepository;
 import static org.wms.core.system.Checks.*;
 
 /**
+ * Clase encargada de gestionar el servicios de autenticación.
  *
  * @author wil
  */
 @Service
 @RequiredArgsConstructor
 public class AuthService {
-
+    // *************************************************************************
+    // variables finales
+    
+    /** Repositorio de usuarios */
     private final UserRepository userRepository;
+    /** Repositorio de tokens */
     private final TokenRepository tokenRepository;
+    /** Repositorio de roles */
     private final RoleRepository roleRepository;
+    /** Codificador de credenciales */
     private final PasswordEncoder passwordEncoder;
+    /** Servicios JWT */
     private final JwtService jwtService;
+    /** Administrador de sesiones. */
     private final AuthenticationManager authenticationManager;
     
+    // *************************************************************************
+    // implementaciones
+    
+    /**
+     * Registra a un nuevo usuarios si no existe en la base de datos.
+     *
+     * @param request datos requeridos
+     *
+     * @return el toeken de acceso
+     */
     public TokenResponse register(RegisterRequest request) {
         if (! checkUniqueUser(request.userName())) {
             throw new IllegalArgumentException("Existing user");
@@ -84,6 +107,13 @@ public class AuthService {
         return new TokenResponse(jwtToken, refreshToken);
     }
     
+    /**
+     * Loguea a un usuarios existente en el sistema.
+     *
+     * @param request datos requeridos
+     *
+     * @return el token de acceso
+     */
     public TokenResponse login(LoginRequest request) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -103,11 +133,25 @@ public class AuthService {
         return new TokenResponse(jwtToken, refreshToken);
     }
     
+    /**
+     * Vericia si el usuario ya existe en la base de datos.
+     *
+     * @param userName el nombre del usauior
+     *
+     * @return {@code true} si existe en el sistema, de lo contrarios {@code false}
+     */
     private boolean checkUniqueUser(String userName) {
         var user = userRepository.findByUserName(userName);
         return user.isEmpty();
     }
     
+    /**
+     * Guarda un nuevo token de un usuario específico.
+     *
+     * @param user usuario del token
+     *
+     * @param jwtToken el token
+     */
     private void saveUserToken(User user, String jwtToken) {
         var token = Token.builder()
                 .user(user)
@@ -120,6 +164,11 @@ public class AuthService {
         tokenRepository.save(token);
     }
     
+    /**
+     * Elimina todos los acceso a un usuarios específico.
+     *
+     * @param user el usuarios
+     */
     private void revokeAllUserToken(User user) {
         final List<Token> validUserTokens = tokenRepository
                 .findAllValidIsFalseOrRevokedIsFalseByUserId(user.getId());
@@ -132,6 +181,12 @@ public class AuthService {
         }
     }
     
+    /**
+     * Refresca el token mediante su token de refresco.
+     *
+     * @param token el token
+     * @return nuevo token
+     */
     public TokenResponse refreshToken(String token) {
         if (! checkBearer(token)) {
             throw new IllegalArgumentException("Invalid Bearer token");

@@ -42,17 +42,22 @@ import jakarta.persistence.NamedNativeQueries;
 import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+
 import java.util.Date;
 import java.util.List;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
 /**
- *
+ * Clase encargada de representar una entidad (tabla) de la base de datos 
+ * utilizada.
+ * 
  * @author wil
  */
 @Data
@@ -69,7 +74,8 @@ import org.springframework.data.annotation.LastModifiedDate;
     )
 })
 public class User {
-    
+    // *************************************************************************
+    // variables
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idUsuario")

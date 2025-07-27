@@ -52,6 +52,7 @@ import org.wms.model.auth.TokenResponse;
 import org.wms.service.auth.AuthService;
 
 /**
+ * Clase encargada de gestionar las rutas HTTP para las sesiones.
  *
  * @author wil
  */
@@ -60,8 +61,14 @@ import org.wms.service.auth.AuthService;
 @RequiredArgsConstructor
 @Tag(name = "Authentication", description = "Routes that manage user authentication")
 public class AuthController {
+    // *************************************************************************
+    // servicios
     
+    /** Servicio de autenticación. */
     private final AuthService service;
+
+    // *************************************************************************
+    // métodos http
 
     @Operation(summary = "Register a new user and generate their token")
     @ApiResponses(value = {

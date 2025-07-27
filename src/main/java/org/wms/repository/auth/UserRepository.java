@@ -31,18 +31,27 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package org.wms.repository.auth;
 
 import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
+
 import org.wms.model.auth.User;
 
 /**
- *
+ * El repositorio para la tabla {@link User} con JPA.
+ * 
  * @author wil
  */
 @Repository
-public interface UserRepository extends JpaRepository<User, Long> {
-    
+public interface UserRepository extends JpaRepository<User, Long> {    
+    /**
+     * Busca un usuario mediante su nombre establecido.
+     *
+     * @param username el nombre del usuarios
+     *
+     * @return el usuario
+     */
     @Query(nativeQuery = true)
     Optional<User> findByUserName(String username);
 }

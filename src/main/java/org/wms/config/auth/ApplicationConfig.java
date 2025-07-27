@@ -31,6 +31,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package org.wms.config.auth;
 
 import lombok.RequiredArgsConstructor;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -42,9 +43,12 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
 import org.wms.repository.auth.UserRepository;
 
 /**
+ * Clase encargado de gestionar las configuraciones que usa spring para localizar
+ * y autenticar al usuario en su contexto.
  *
  * @author wil
  */
@@ -52,8 +56,15 @@ import org.wms.repository.auth.UserRepository;
 @RequiredArgsConstructor
 public class ApplicationConfig {
     
+    /** El repositorio de la tabla {@link org.wms.model.auth.User}. */
     private final UserRepository userRepository;
     
+    /**
+     * Genera un {@link UserDetailsService} para gestionar las sesiones de los
+     * usuarios.
+     *
+     * @return el {@code UserDetailsService}
+     */
     @Bean
     public UserDetailsService userDetailsService() {
         return username -> {
@@ -66,6 +77,12 @@ public class ApplicationConfig {
         };
     }
     
+    /**
+     * Devuelve un {@link AuthenticationProvider} para gestiornas a los usuarios
+     * al momento de autenticarlos.
+     *
+     * @return un {@code AuthenticationProvider}
+     */
     @Bean
     public AuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService());
@@ -73,11 +90,24 @@ public class ApplicationConfig {
         return provider;
     }
     
+    /**
+     * Gestiona el codificador/decodificador que se utiliza para las contraseñas.
+     *
+     * @return el {@code PasswordEncoder}
+     */
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
     
+    /**
+     * Devuelve un {@link AuthenticationManager}, que gestiona las sesiones.
+     *
+     * @param config la configuración de autenticación de spring
+     * @return el {@code AuthenticationManager}
+     * 
+     * @throws Exception si se lanza una excepción
+     */
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();

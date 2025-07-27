@@ -31,6 +31,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package org.wms.model.auth;
 
 /**
+ * Un DTO para las respuetas de cada gestion de token en el sistema.
  *
  * @author wil
  */

@@ -34,9 +34,12 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import java.io.IOException;
 import java.util.Optional;
+
 import lombok.RequiredArgsConstructor;
+
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -45,6 +48,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+
 import org.wms.model.auth.Token;
 import org.wms.model.auth.User;
 import org.wms.repository.auth.TokenRepository;
@@ -53,6 +57,8 @@ import org.wms.service.auth.JwtService;
 import static org.wms.core.system.Checks.*;
 
 /**
+ * Clase encargado de aplicar un filtro a todas las peticiones mediante
+ * HTTP/HTTPS.
  *
  * @author wil
  */
@@ -60,11 +66,18 @@ import static org.wms.core.system.Checks.*;
 @RequiredArgsConstructor
 public class JwtAuthFilter extends OncePerRequestFilter {
     
-    private final JwtService jwService;
-    private final UserDetailsService userDetailsService;
-    private final TokenRepository tokenRepository;
+    /** Servicio JWT */
+    private final JwtService jwService;    
+     /** El servicio que gestiona los usuarios de spring. */
+    private final UserDetailsService userDetailsService;    
+     /** Servicio que gestiona los tokens. */
+    private final TokenRepository tokenRepository;    
+     /** Servicio que gestiona los usuarios. */
     private final UserRepository userRepository;
 
+    /* (non-Javadoc)
+     * OncePerRequestFilter#doFilterInternal
+     */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         if (checkAuthPath("/api/auth")) {

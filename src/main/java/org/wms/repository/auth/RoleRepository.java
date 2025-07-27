@@ -35,7 +35,8 @@ import org.springframework.stereotype.Repository;
 import org.wms.model.auth.Role;
 
 /**
- *
+ * El repositorio para la tabla {@link Role} con JPA.
+ * 
  * @author wil
  */
 @Repository

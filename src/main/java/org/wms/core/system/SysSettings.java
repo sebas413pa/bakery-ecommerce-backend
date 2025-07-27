@@ -41,31 +41,69 @@ import java.util.function.Function;
  * 
  * @author wil
  */
-public class SysSettings<T> {
+public class SysSettings<T> {    
+    // *************************************************************************
+    // métodos estáticos
     
-    public static final SysSettings<Boolean> DISABLE_SWAGGER_UI = new SysSettings<>("WMS_DISABLE_SWAGGER_UI", StateInit.BOOLEAN);
+    /** Deshabilita la documentación de swagger-ui. */
+    public static final SysSettings<Boolean> DISABLE_SWAGGER_UI             = new SysSettings<>("WMS_DISABLE_SWAGGER_UI", StateInit.BOOLEAN);    
+    /** Deshabilita la documentación de swagger (api-docs). */
+    public static final SysSettings<Boolean> DISABLE_SWAGGER_API_DOCS       = new SysSettings<>("WMS_DISABLE_SWAGGER_API_DOCS", StateInit.BOOLEAN);    
+    /** Determina la salida del depurador. */
+    public static final SysSettings<String> DEBUG_STREAM                    = new SysSettings<>("WMS_DEBUG_STREAM", StateInit.STRING);    
+    /**Habilita o deshabilita el depurador WMS. */
+    public static final SysSettings<Boolean> DEBUG                          = new SysSettings<>("WMS_DEBUG", StateInit.BOOLEAN);
     
-    public static final SysSettings<Boolean> DISABLE_SWAGGER_API_DOCS = new SysSettings<>("WMS_DISABLE_SWAGGER_API_DOCS", StateInit.BOOLEAN);
-    
-    public static final SysSettings<String> DEBUG_STREAM = new SysSettings<>("WMS_DEBUG_STREAM", StateInit.STRING);
-    
-    public static final SysSettings<Boolean> DEBUG = new SysSettings<>("WMS_DEBUG", StateInit.BOOLEAN);
-    
+    /**
+     * Interfaz encargada de gestionar los valores de cada configuración.
+     *
+     * @param <T> tipo de dato
+     */
     private interface StateInit<T> extends Function<String, T> {
+        // *************************************************************************
+        // implementaciones
+        
+        /**
+         * De tipo {@code boolean}
+         */
         StateInit<Boolean> BOOLEAN = property -> {
             String value = System.getenv(property);
             return value == null ? null : Boolean.parseBoolean(value);
         };
 
+        /**
+         * De tipo {@code int}
+         */
         StateInit<Integer> INT = Integer::getInteger;
 
+        /**
+         * De tipo {@code String}
+         */
         StateInit<String> STRING = System::getProperty;
     }
 
+    // *************************************************************************
+    // variables
+    
+    /**
+     * Propiedad o el nombre de la variables a buscar en el sistema.
+     */
     private final String property;
 
+    /**
+     * Valor de al variable
+     */
     private volatile T state;
 
+    // *************************************************************************
+    // contructores
+    
+    /**
+     * Genera una nueva configuraciones con su tipo y variable
+     *
+     * @param property el nombre
+     * @param init el tipo
+     */
     SysSettings(String property, StateInit<? extends T> init) {
         this.property = property;
         this.state = init.apply(property);

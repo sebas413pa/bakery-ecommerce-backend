@@ -35,11 +35,14 @@ import java.util.function.Supplier;
 import static org.wms.core.system.Checks.*;
 
 /**
+ * Clase encargada de ofrecer métodos de utilidades.
  *
  * @author wil
  */
 public final class APIUtil {
-    
+    // *************************************************************************
+    // constantes
+
     /**
      * El {@link PrintStream} que WMS utiliza para imprimir información de depuración
      * y errores no fatales. El valor predeterminado es {@link System#err}, que se
@@ -47,6 +50,14 @@ public final class APIUtil {
      */
     public static final PrintStream DEBUG_STREAM = getDebugStream();
 
+    // *************************************************************************
+    // métodos estáticos
+   
+    /**
+     * Método encargado de crear una nueva salida para los 'logs'.
+     *
+     * @return salida del depurador
+     */
     @SuppressWarnings({"unchecked", "UseOfSystemOutOrSystemErr"})
     private static PrintStream getDebugStream() {
         PrintStream debugStream = System.err;

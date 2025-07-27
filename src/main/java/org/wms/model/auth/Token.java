@@ -40,16 +40,21 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+
 import java.util.Date;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
 /**
- *
+ * Clase encargada de representar una entidad (tabla) de la base de datos 
+ * utilizada.
+ * 
  * @author wil
  */
 @Data
@@ -57,12 +62,16 @@ import org.springframework.data.annotation.LastModifiedDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity(name = "Token")
-public class Token {
-    
+public class Token {    
+    /**
+     * Clase que define los tipos de tokens suportados
+     */
     public static enum TokenType {
         BEARER
     }
     
+    // *************************************************************************
+    // variables
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idToken")

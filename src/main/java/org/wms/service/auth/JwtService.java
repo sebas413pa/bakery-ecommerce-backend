@@ -34,29 +34,47 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+
 import java.util.Date;
 import java.util.Map;
 import java.util.Objects;
 import javax.crypto.SecretKey;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+
 import org.wms.model.auth.User;
 
 /**
+ * Clase encargada de gestionr el servicio de JWT
  *
  * @author wil
  */
 @Service
 public class JwtService {
-    
+    // *************************************************************************
+    // variables
+    /** Clave secreta para los tokens JWT. */
     @Value("${application.security.jwt.secret-key}")
     private String secretKey;
     
+    /** tiempo de expiración de tokens. */
     @Value("${application.security.jwt.expiration}")
     private long jwtExpiration;
+    /** tipo del token de refresco. */
     @Value("${application.security.jwt.refresh-token.expiration}")
     private long refreshExpiration;
     
+    // *************************************************************************
+    // métodos
+    
+    /**
+     * Extrace el nombre del usuario en el token dada.
+     *
+     * @param token el token
+     *
+     * @return el nombre del usuario
+     */
     public String extractUsername(String token) {
         final Claims jwtToken = Jwts.parser()
                 .verifyWith(getNewSecretKey())
@@ -66,23 +84,60 @@ public class JwtService {
         return  jwtToken.getSubject();
     }
     
+    /**
+     * Verifica si un tokeb es válido.
+     *
+     * @param token el token
+     * @param user el usuario del token
+     *
+     * @return {@code true} si es válido, de lo contrario {@code false}
+     */
     public boolean isTokenValid(String token, User user) {
         final String username = extractUsername(token);
         return Objects.equals(username, user.getName()) && !isTokenExpired(token);
     }
     
+    /**
+     * Verifica si el token ha expirado.
+     *
+     * @param token el token
+     *
+     * @return {@code true} si ha expirado, de lo contrario {@code false}
+     */
     private boolean isTokenExpired(String token) {
         return extractExpiration(token).before(new Date());
     }
     
+    /**
+     * Genera el token para el usuario dada.
+     *
+     * @param user el usuario
+     *
+     * @return un nuevo token
+     */
     public String generateToken(User user) {
         return buildToken(user, jwtExpiration);
     }
     
+    /**
+     * Genera el token para refrescar el token de sesión
+     *
+     * @param user el usuaior
+     *
+     * @return un nuevo tokens
+     */
     public String generateRefreshToken(User user) {
         return buildToken(user, refreshExpiration);
     }
     
+    /**
+     * Método encargado de construir el token de sesión del usuarios.
+     * 
+     * @param user el usuaiors
+     * @param expiration tipo de expiración
+     *
+     * @return un nuevo token
+     */
     private String buildToken(User user, long expiration) {
         return Jwts.builder()
                 .id(Long.toHexString(user.getId()))
@@ -94,6 +149,13 @@ public class JwtService {
                 .compact();
     }
     
+    /**
+     * Extrace el nombre tipo de vigencia del token
+     *
+     * @param token el token
+     *
+     * @return el tipo
+     */
     private Date extractExpiration(String token) {
         final Claims jwtToken = Jwts.parser()
                 .verifyWith(getNewSecretKey())
@@ -103,6 +165,11 @@ public class JwtService {
         return  jwtToken.getExpiration();
     }
     
+    /**
+     * Gestiona la clave secreta para los tokens
+     *
+     * @return la clave
+     */
     private SecretKey getNewSecretKey() {
         byte[] keyBytes= Decoders.BASE64.decode(secretKey);
         return Keys.hmacShaKeyFor(keyBytes);

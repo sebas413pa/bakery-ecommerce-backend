@@ -34,13 +34,27 @@ import java.util.Objects;
 import org.wms.model.auth.Token;
 
 /**
+ * Clase encargada de implementar métodos de verificaciones.
  *
  * @author wil
  */
 public final class Checks {
     
+    // *************************************************************************
+    // constantes
     public static final Boolean DEBUG = SysSettings.DEBUG.get(false);
     
+    // *************************************************************************
+    // métodos estáticas
+    
+    /**
+     * Verifica si el token es válido.
+     *
+     * @param token el token a verificar
+     *
+     * @return {@code true} si aun es válido, de lo contrario {@code false} si
+     * ha expirdado.
+     */
     public static boolean checkTokenEpiration(Token token) {
         if (token == null || token.isExpired() || token.isRevoke()) {
             return false;
@@ -48,6 +62,14 @@ public final class Checks {
         return true;
     }
     
+    /**
+     * Verifica si la ruta pertenece a un endpoint de autenticación
+     *
+     * @param path la ruta a verificar
+     *
+     * @return {@code true} si es válido, de lo contrario {@code false} no 
+     * corresponde
+     */
     public static boolean checkAuthPath(String path) {
         if (Objects.requireNonNull(path).contains("/api/auth")) {
             return true;
@@ -55,8 +77,16 @@ public final class Checks {
         return false;
     }
     
-    public static boolean checkBearer(String value) {
-        if (value == null || !value.startsWith("Bearer ")) {
+    /**
+     * Verifica si el token es de tipo {@code Bearer}
+     *
+     * @param token el token a verificar
+     *
+     * @return {@code true} si aun es válido, de lo contrario {@code false} si
+     * es de otro tipo
+     */
+    public static boolean checkBearer(String token) {
+        if (token == null || !token.startsWith("Bearer ")) {
             return false;
         }
         return true;
