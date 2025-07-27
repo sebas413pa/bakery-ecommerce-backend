@@ -31,7 +31,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package org.wms.model.auth;
 
 /**
- * Un DOT para la autenticación de usuario.
+ * Un DTO para la autenticación de usuario.
  *
  * @author wil
  */
