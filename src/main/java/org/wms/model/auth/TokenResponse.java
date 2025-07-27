@@ -37,6 +37,4 @@ package org.wms.model.auth;
 public record TokenResponse(
         String token,
         String refreshToken
-) {
-    
-}
+) {}

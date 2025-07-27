@@ -30,6 +30,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 package org.wms.controller.auth;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.ResponseEntity;
@@ -52,22 +58,50 @@ import org.wms.service.auth.AuthService;
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
+@Tag(name = "Authentication", description = "Routes that manage user authentication")
 public class AuthController {
     
     private final AuthService service;
-    
+
+    @Operation(summary = "Register a new user and generate their token")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "201", description = "Create the new user",
+                content = {
+                    @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = TokenResponse.class))}),
+        @ApiResponse(responseCode = "403", description = "The user already exists",
+                content = @Content
+        )})
     @PostMapping("/register")
     public ResponseEntity<TokenResponse> register(@RequestBody RegisterRequest request) {
         final TokenResponse token = service.register(request);
         return ResponseEntity.ok(token);
     }
     
+    @Operation(summary = "A user logs into the system.")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "201", description = "authenticated successfully",
+                content = {
+                    @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = TokenResponse.class))}),
+        @ApiResponse(responseCode = "403", description = "It does not exist in the system",
+                content = @Content
+        )})
     @PostMapping("/login")
     public ResponseEntity<TokenResponse> authenticate(@RequestBody LoginRequest request) {
         final TokenResponse token = service.login(request);
         return ResponseEntity.ok(token);
     }
     
+    @Operation(summary = "Update the authentication token")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "201", description = "Successful update",
+                content = {
+                    @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = TokenResponse.class))}),
+        @ApiResponse(responseCode = "403", description = "Error with authentication tokens",
+                content = @Content
+        )})
     @PostMapping("/refresh")
     public TokenResponse refreshToken(@RequestHeader(AUTHORIZATION) String authHeader) {
         return service.refreshToken(authHeader);

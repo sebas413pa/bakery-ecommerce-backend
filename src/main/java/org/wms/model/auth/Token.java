@@ -36,6 +36,7 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -63,16 +64,17 @@ public class Token {
     }
     
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idToken")
     public Long id;
     
     @Column(unique = true)
     public String token;
-    
+
+    @Column(name = "tipoToken")
     @Enumerated(EnumType.STRING)
-    public TokenType tokenType = TokenType.BEARER;
-    
+    public TokenType tokenType;
+
     @Column(name = "revocado")
     public boolean revoke;
     

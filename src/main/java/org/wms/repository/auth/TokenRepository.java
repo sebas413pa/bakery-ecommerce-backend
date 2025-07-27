@@ -30,6 +30,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 package org.wms.repository.auth;
 
+import java.util.List;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import org.wms.model.auth.Token;
@@ -41,4 +43,7 @@ import org.wms.model.auth.Token;
 @Repository
 public interface TokenRepository extends JpaRepository<Token, Long> {
     
+    List<Token> findAllValidIsFalseOrRevokedIsFalseByUserId(Long id);
+    
+    Optional<Token> findByToken(String token);
 }

@@ -1,4 +1,4 @@
-﻿-- Fecha creación: 19/07/2025
+﻿﻿-- Fecha creación: 19/07/2025
 -- Modificado: 22/07/2025
 
 -- Tabla Cliente
@@ -208,10 +208,11 @@ CREATE TABLE DetalleCompra (
 
 -- Tabla Token
 CREATE TABLE Token (
-  idToken INT NOT NULL,
-  token VARCHAR(250) NOT NULL,
-  fechaExpiracion DATETIME NOT NULL,
-  estado BOOLEAN NOT NULL,
+  idToken INT NOT NULL AUTO_INCREMENT,
+  token VARCHAR(500) NOT NULL,
+  tipoToken VARCHAR(255) NOT NULL,
+  revocado BOOLEAN NOT NULL,
+  expirado BOOLEAN NOT NULL,
   createdAt TIMESTAMP NOT NULL,
   updatedAt TIMESTAMP NOT NULL,
   idUsuario INT,

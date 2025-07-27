@@ -30,7 +30,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 package org.wms.repository.auth;
 
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import org.wms.model.auth.User;
 
@@ -41,4 +43,6 @@ import org.wms.model.auth.User;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
     
+    @Query(nativeQuery = true)
+    Optional<User> findByUserName(String username);
 }

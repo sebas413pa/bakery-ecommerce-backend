@@ -30,11 +30,13 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 package org.wms.service.auth;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import java.util.Date;
 import java.util.Map;
+import java.util.Objects;
 import javax.crypto.SecretKey;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -55,6 +57,24 @@ public class JwtService {
     @Value("${application.security.jwt.refresh-token.expiration}")
     private long refreshExpiration;
     
+    public String extractUsername(String token) {
+        final Claims jwtToken = Jwts.parser()
+                .verifyWith(getNewSecretKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+        return  jwtToken.getSubject();
+    }
+    
+    public boolean isTokenValid(String token, User user) {
+        final String username = extractUsername(token);
+        return Objects.equals(username, user.getName()) && !isTokenExpired(token);
+    }
+    
+    private boolean isTokenExpired(String token) {
+        return extractExpiration(token).before(new Date());
+    }
+    
     public String generateToken(User user) {
         return buildToken(user, jwtExpiration);
     }
@@ -72,7 +92,15 @@ public class JwtService {
                 .expiration(new Date(System.currentTimeMillis() + expiration))
                 .signWith(getNewSecretKey())
                 .compact();
-                
+    }
+    
+    private Date extractExpiration(String token) {
+        final Claims jwtToken = Jwts.parser()
+                .verifyWith(getNewSecretKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+        return  jwtToken.getExpiration();
     }
     
     private SecretKey getNewSecretKey() {

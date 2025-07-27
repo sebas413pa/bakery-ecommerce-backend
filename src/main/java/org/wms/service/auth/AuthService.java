@@ -30,8 +30,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 package org.wms.service.auth;
 
+import java.util.List;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.wms.model.auth.LoginRequest;
@@ -42,6 +45,7 @@ import org.wms.model.auth.User;
 import org.wms.repository.auth.RoleRepository;
 import org.wms.repository.auth.TokenRepository;
 import org.wms.repository.auth.UserRepository;
+import static org.wms.core.system.Checks.*;
 
 /**
  *
@@ -50,22 +54,26 @@ import org.wms.repository.auth.UserRepository;
 @Service
 @RequiredArgsConstructor
 public class AuthService {
-    
-    @Autowired
+
     private final UserRepository userRepository;
     private final TokenRepository tokenRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final AuthenticationManager authenticationManager;
     
     public TokenResponse register(RegisterRequest request) {
+        if (! checkUniqueUser(request.userName())) {
+            throw new IllegalArgumentException("Existing user");
+        }
+        
         var role = roleRepository.findById(request.role())
                                  .orElseThrow();
         var user = User.builder()
                 .name(request.userName())
                 .password(passwordEncoder.encode(request.password()))
                 .status(true)
-//                .rol(role)
+                .rol(role)
                 .build();
         
         var savedUser = userRepository.save(user);
@@ -77,7 +85,27 @@ public class AuthService {
     }
     
     public TokenResponse login(LoginRequest request) {
-        return null;
+        authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                        request.userName(),
+                        request.password()
+                )
+        );
+        
+        var user = userRepository.findByUserName(request.userName())
+                .orElseThrow();
+        var jwtToken = jwtService.generateToken(user);
+        var refreshToken = jwtService.generateRefreshToken(user);
+        
+        revokeAllUserToken(user);
+        saveUserToken(user, jwtToken);
+        
+        return new TokenResponse(jwtToken, refreshToken);
+    }
+    
+    private boolean checkUniqueUser(String userName) {
+        var user = userRepository.findByUserName(userName);
+        return user.isEmpty();
     }
     
     private void saveUserToken(User user, String jwtToken) {
@@ -92,7 +120,42 @@ public class AuthService {
         tokenRepository.save(token);
     }
     
+    private void revokeAllUserToken(User user) {
+        final List<Token> validUserTokens = tokenRepository
+                .findAllValidIsFalseOrRevokedIsFalseByUserId(user.getId());
+        if (! validUserTokens.isEmpty()) {
+            for (final Token token : validUserTokens) {
+                token.setExpired(true);
+                token.setRevoke(true);
+            }
+            tokenRepository.saveAll(validUserTokens);
+        }
+    }
+    
     public TokenResponse refreshToken(String token) {
-        return null;
+        if (! checkBearer(token)) {
+            throw new IllegalArgumentException("Invalid Bearer token");
+        }
+        
+        final String refreshToken = token.substring(7);
+        final String userName = jwtService.extractUsername(token);
+        
+        if (userName == null) {
+            throw new IllegalArgumentException("Ivalid Refresh Token");
+        }
+        
+        final User user = userRepository.findByUserName(userName)
+                .orElseThrow(() -> new UsernameNotFoundException(userName));
+        
+        if (! jwtService.isTokenValid(refreshToken, user)) {
+            throw new IllegalArgumentException("Ivalid Refresh Token");
+        }
+        
+        final String accesToken = jwtService.generateToken(user);
+        
+        revokeAllUserToken(user);
+        saveUserToken(user, accesToken);
+        
+        return new TokenResponse(accesToken, refreshToken);
     }
 }
