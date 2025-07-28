@@ -1,9 +1,9 @@
-﻿-- Fecha creación: 19/07/2025
--- Modificado: 22/07/2025
+-- Fecha creación: 19/07/2025
+-- MariaDB: 26/07/2025
 
 -- Tabla Cliente
 CREATE TABLE Cliente (
-  idCliente INT NOT NULL,
+  idCliente INT NOT NULL AUTO_INCREMENT,
   nombreCliente VARCHAR(50) NOT NULL,
   apellidoCliente VARCHAR(50) NOT NULL,
   correoCliente VARCHAR(100) NOT NULL,
@@ -16,7 +16,7 @@ CREATE TABLE Cliente (
 
 -- Tabla Rol
 CREATE TABLE Rol (
-  idRol INT NOT NULL,
+  idRol INT NOT NULL AUTO_INCREMENT,
   nombreRol VARCHAR(50) NOT NULL,
   estado BOOLEAN NOT NULL,
   createdAt TIMESTAMP NOT NULL,
@@ -26,7 +26,7 @@ CREATE TABLE Rol (
 
 -- Tabla Usuario
 CREATE TABLE Usuario (
-  idUsuario INT NOT NULL,
+  idUsuario INT NOT NULL AUTO_INCREMENT,
   idRol INT,
   nombreUsuario VARCHAR(50) NOT NULL,
   contrasenaUsuario VARCHAR(250) NOT NULL,
@@ -39,7 +39,7 @@ CREATE TABLE Usuario (
 
 -- Tabla Categoria
 CREATE TABLE Categoria (
-  idCategoria INT NOT NULL,
+  idCategoria INT NOT NULL AUTO_INCREMENT,
   nombreCategoria VARCHAR(100) NOT NULL,
   estado BOOLEAN NOT NULL,
   createdAt TIMESTAMP NOT NULL,
@@ -49,7 +49,7 @@ CREATE TABLE Categoria (
 
 -- Tabla Producto
 CREATE TABLE Producto (
-  idProducto INT NOT NULL,
+  idProducto INT NOT NULL AUTO_INCREMENT,
   nombreProducto VARCHAR(100) NOT NULL,
   descripcionProducto VARCHAR(150) NOT NULL,
   imagenProducto VARCHAR(250) NOT NULL,
@@ -65,7 +65,7 @@ CREATE TABLE Producto (
 
 -- Tabla Inventario
 CREATE TABLE Inventario (
-  idInventario INT NOT NULL,
+  idInventario INT NOT NULL AUTO_INCREMENT,
   idProducto INT,
   lote VARCHAR(50) NOT NULL,
   cantidadActual INT NOT NULL,
@@ -79,7 +79,7 @@ CREATE TABLE Inventario (
 
 -- Tabla TipoMovimiento
 CREATE TABLE TipoMovimiento (
-  idTipoMovimiento INT NOT NULL,
+  idTipoMovimiento INT NOT NULL AUTO_INCREMENT,
   nombreTipo VARCHAR(150) NOT NULL,
   createdAt TIMESTAMP NOT NULL,
   updatedAt TIMESTAMP NOT NULL,
@@ -89,7 +89,7 @@ CREATE TABLE TipoMovimiento (
 
 -- Tabla Movimiento
 CREATE TABLE Movimiento (
-  idMovimiento INT NOT NULL,
+  idMovimiento INT NOT NULL AUTO_INCREMENT,
   idInventario INT,
   cantidad INT NOT NULL,
   fechaMovimiento DATETIME NOT NULL,
@@ -110,7 +110,7 @@ CREATE TABLE Movimiento (
 
 -- Tabla Venta
 CREATE TABLE Venta (
-  idVenta INT NOT NULL,
+  idVenta INT NOT NULL AUTO_INCREMENT,
   fechaVenta DATETIME NOT NULL,
   total DECIMAL(10,2) NOT NULL,
   estado BOOLEAN NOT NULL,
@@ -123,7 +123,7 @@ CREATE TABLE Venta (
 
 -- Tabla DetalleVenta
 CREATE TABLE DetalleVenta (
-  idDetalleVenta INT NOT NULL,
+  idDetalleVenta INT NOT NULL AUTO_INCREMENT,
   cantidad INT NOT NULL,
   precioUnitario DECIMAL(10,2) NOT NULL,
   descuento DECIMAL(10,2) NOT NULL,
@@ -139,7 +139,7 @@ CREATE TABLE DetalleVenta (
 
 -- Tabla Factura
 CREATE TABLE Factura (
-  idFactura INT NOT NULL,
+  idFactura INT NOT NULL AUTO_INCREMENT,
   numeroFactura VARCHAR(20) NOT NULL,
   fechaFactura DATETIME NOT NULL,
   totalFactura DECIMAL(10,2) NOT NULL,
@@ -153,7 +153,7 @@ CREATE TABLE Factura (
 
 -- Tabla Descuento
 CREATE TABLE Descuento (
-  idDescuento INT NOT NULL,
+  idDescuento INT NOT NULL AUTO_INCREMENT,
   nombreDescuento VARCHAR(150) NOT NULL,
   cantidadMin INT NOT NULL,
   porcentaje DECIMAL(10,2) NOT NULL,
@@ -167,7 +167,7 @@ CREATE TABLE Descuento (
 
 -- Tabla Proveedor
 CREATE TABLE Proveedor (
-  idProveedor INT NOT NULL,
+  idProveedor INT NOT NULL AUTO_INCREMENT,
   nombreProveedor VARCHAR(150) NOT NULL,
   correoProveedor VARCHAR(150) NOT NULL,
   telefonoProveedor VARCHAR(50) NOT NULL,
@@ -180,7 +180,7 @@ CREATE TABLE Proveedor (
 
 -- Tabla Compra
 CREATE TABLE Compra (
-  idCompra INT NOT NULL,
+  idCompra INT NOT NULL AUTO_INCREMENT,
   numeroFactura VARCHAR(150) NOT NULL,
   fechaCompra DATETIME NOT NULL,
   totalCompra DECIMAL(10,2) NOT NULL,
@@ -194,7 +194,7 @@ CREATE TABLE Compra (
 
 -- Tabla DetalleCompra
 CREATE TABLE DetalleCompra (
-  idDetalleCompra INT NOT NULL,
+  idDetalleCompra INT NOT NULL AUTO_INCREMENT,
   idProducto INT,
   cantidad INT NOT NULL,
   precioUnitario DECIMAL(10,2) NOT NULL,
@@ -208,7 +208,7 @@ CREATE TABLE DetalleCompra (
 
 -- Tabla Token
 CREATE TABLE Token (
-  idToken INT NOT NULL,
+  idToken INT NOT NULL AUTO_INCREMENT,
   token VARCHAR(250) NOT NULL,
   fechaExpiracion DATETIME NOT NULL,
   estado BOOLEAN NOT NULL,
