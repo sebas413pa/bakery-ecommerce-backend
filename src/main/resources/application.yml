@@ -7,7 +7,7 @@ spring:
     url: jdbc:mariadb://${WMS_MARIADB_HOST}:${WMS_MARIADB_PORT}/${WMS_MARIADB_NAME}
     username: ${WMS_MARIADB_USERNAME}
     password: ${WMS_MARIADB_PASSWORD}
-    driver-class-name=org: org.mariadb.jdbc.Driver
+    driver-class-name: org.mariadb.jdbc.Driver
 springdoc:
   api-docs:
     path: /api-docs
