@@ -1,11 +1,52 @@
 package org.wms.dto;
 import org.wms.model.Provider;
+import org.wms.model.Purchase;
+
+import java.util.List;
 
 public class ProviderDto {
+    private Integer idProvider;
+    private String nit;
     private String name;
     private String email;
     private String phone;
     private String address;
+    private List<PurchaseDto> purchases;
+
+    public ProviderDto() {
+    }
+
+    public ProviderDto(Provider provider) {
+        this.idProvider = provider.getIdProvider();
+        this.nit = provider.getNit();
+        this.name = provider.getName();
+        this.email = provider.getEmail();
+        this.phone = provider.getPhone();
+        this.address = provider.getAddress();
+
+        if (provider.getPurchases() != null) {
+            this.purchases = provider.getPurchases().stream()
+                    .filter(Purchase::getStatus)
+                    .map(PurchaseDto::new)
+                    .toList();
+        }
+    }
+
+    public Integer getIdProvider() {
+        return idProvider;
+    }
+
+    public void setIdProvider(Integer idProvider) {
+        this.idProvider = idProvider;
+    }
+
+    public String getNit() {
+        return nit;
+    }
+
+    public void setNit(String nit) {
+        this.nit = nit;
+    }
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
@@ -19,11 +60,11 @@ public class ProviderDto {
     public String getAddress() { return address; }
     public void setAddress(String address) { this.address = address; }
 
-    public ProviderDto(Provider provider) {
-        this.name = provider.getName();
-        this.email = provider.getEmail();
-        this.phone = provider.getPhone();
-        this.address = provider.getAddress();
+    public List<PurchaseDto> getPurchases() {
+        return purchases;
     }
 
+    public void setPurchases(List<PurchaseDto> purchases) {
+        this.purchases = purchases;
+    }
 }

@@ -21,17 +21,17 @@ public class ProviderController {
     @GetMapping("/list")
     public ResponseEntity<?> listAll() {
         List<ProviderDto> list = providerService.listAll();
-        return ResponseEntity.ok(new ApiResponse<>(200, "Providers found", list));
+        return ResponseEntity.ok(new ApiResponse<>("Providers found", list));
     }
 
     @GetMapping("listById/{idProvider}")
     public ResponseEntity<?> listById(@PathVariable Integer idProvider) {
-        Optional<Provider> provider = providerService.listById(idProvider);
+        Optional<ProviderDto> provider = providerService.listById(idProvider);
 
         if (provider.isPresent()) {
-            return ResponseEntity.ok(new ApiResponse<>(200, "Provider found", provider.get()));
+            return ResponseEntity.ok(new ApiResponse<>("Provider found", provider.get()));
         } else {
-            return ResponseEntity.status(404).body(new ApiResponse<>(404, "Providers not found"));
+            return ResponseEntity.status(404).body(new ApiResponse<>("Provider not found"));
         }
     }
 
@@ -39,10 +39,11 @@ public class ProviderController {
     public ResponseEntity<?> create(@RequestBody ProviderDto dto) {
         try {
             Provider newProvider = providerService.create(dto);
-            return ResponseEntity.ok(new ApiResponse<>(200, "Provider created successfully", newProvider));
+            ProviderDto responseDto = new ProviderDto(newProvider);
+            return ResponseEntity.ok(new ApiResponse<>("Provider created successfully", responseDto));
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(
-                    new ApiResponse<>(400, "Failed to create provider")
+                    new ApiResponse<>("Failed to create provider")
             );
         }
     }
@@ -51,15 +52,16 @@ public class ProviderController {
     public ResponseEntity<?> update(@PathVariable Integer idProvider, @RequestBody ProviderDto dto) {
         try {
             Provider updatedProvider = providerService.update(idProvider, dto);
-            return ResponseEntity.ok(new ApiResponse<>(200, "Provider updated successfully", updatedProvider));
+            ProviderDto responseDto = new ProviderDto(updatedProvider);
+            return ResponseEntity.ok(new ApiResponse<>("Provider updated successfully", responseDto));
         } catch (RuntimeException e) {
             if (e.getMessage().equals("Provider not found")) {
                 return ResponseEntity.status(404).body(
-                        new ApiResponse<>(404, "Provider not found")
+                        new ApiResponse<>("Provider not found")
                 );
             }
             return ResponseEntity.badRequest().body(
-                    new ApiResponse<>(400, "Failed to update provider")
+                    new ApiResponse<>("Failed to update provider")
             );
         }
     }
@@ -68,15 +70,15 @@ public class ProviderController {
     public ResponseEntity<?> deactivate(@PathVariable Integer idProvider) {
         try {
             providerService.deactivate(idProvider);
-            return ResponseEntity.ok(new ApiResponse<>(200, "Provider deactivated successfully"));
+            return ResponseEntity.ok(new ApiResponse<>("Provider deactivated successfully"));
         } catch (RuntimeException e) {
             if (e.getMessage().equals("Provider not found")) {
                 return ResponseEntity.status(404).body(
-                        new ApiResponse<>(404, "Provider not found")
+                        new ApiResponse<>("Provider not found")
                 );
             }
             return ResponseEntity.badRequest().body(
-                    new ApiResponse<>(400, "Failed to deactivate provider")
+                    new ApiResponse<>("Failed to deactivate provider")
             );
         }
     }

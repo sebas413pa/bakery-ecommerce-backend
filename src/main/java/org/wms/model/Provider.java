@@ -1,6 +1,8 @@
 package org.wms.model;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Table(name = "Proveedor")
@@ -10,6 +12,9 @@ public class Provider {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idProveedor")
     private Integer idProvider;
+
+    @Column(name= "nitProveedor", length = 20, nullable = false)
+    private String nit;
 
     @Column(name = "nombreProveedor", length = 150, nullable = false)
     private String name;
@@ -32,12 +37,24 @@ public class Provider {
     @Column(name = "updatedAt", nullable = false)
     private LocalDateTime updatedAt;
 
+    @OneToMany(mappedBy = "provider")
+
+    private List<Purchase> purchases;
+
     public Integer getIdProvider() {
         return idProvider;
     }
 
     public void setIdProvider(Integer idProvider) {
         this.idProvider = idProvider;
+    }
+
+    public String getNit() {
+        return nit;
+    }
+
+    public void setNit(String nit) {
+        this.nit = nit;
     }
 
     public String getName() {
@@ -95,4 +112,13 @@ public class Provider {
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
+
+    public List<Purchase> getPurchases() {
+        return purchases;
+    }
+
+    public void setPurchases(List<Purchase> purchases) {
+        this.purchases = purchases;
+    }
+
 }

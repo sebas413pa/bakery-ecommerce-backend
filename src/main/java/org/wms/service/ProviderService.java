@@ -22,14 +22,15 @@ public class ProviderService {
                 .toList();
     }
 
-    public Optional<Provider> listById(Integer idProvider) {
-        return providerRepository.findById(idProvider);
+    public Optional<ProviderDto> listById(Integer idProvider) {
+        return providerRepository.findById(idProvider).map(ProviderDto::new);
     }
 
     public Provider create(ProviderDto dto)
     {
         Provider newProvider = new Provider();
-        newProvider .setName(dto.getName());
+        newProvider.setNit(dto.getNit());
+        newProvider.setName(dto.getName());
         newProvider.setEmail(dto.getEmail());
         newProvider.setPhone(dto.getPhone());
         newProvider.setAddress(dto.getAddress());
@@ -43,6 +44,7 @@ public class ProviderService {
 
         Provider updatedProvider = providerRepository.findById(idProvider)
                 .orElseThrow(() -> new RuntimeException("Provider not found"));
+        updatedProvider.setNit(dto.getNit());
         updatedProvider.setName(dto.getName());
         updatedProvider.setEmail(dto.getEmail());
         updatedProvider.setPhone(dto.getPhone());
