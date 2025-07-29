@@ -15,7 +15,7 @@ application {
 
 java {
     toolchain {
-	languageVersion = JavaLanguageVersion.of(17)
+	languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
@@ -32,9 +32,9 @@ repositories {
 dependencies {
     implementation(libs.spring.starter.jdbc)
     implementation(libs.spring.starter.web)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation(libs.spring.starter.jpa)
     implementation(libs.spring.starter.security)
-
     implementation(libs.springdoc.base)
 
     implementation(libs.jjwt.api)
