@@ -67,7 +67,7 @@ public class ApplicationConfig {
      */
     @Bean
     public UserDetailsService userDetailsService() {
-        return username -> {            
+        return username -> {
             var user = userRepository.findByUserName(username)
                     .orElseThrow(() -> new UsernameNotFoundException("User not found"));
             return User.builder()
