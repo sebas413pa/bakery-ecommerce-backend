@@ -1,3 +1,14 @@
+server:
+  port: 8080
+
+application:
+  security:
+    jwt:
+      secret-key: ${WMS_JWT_SECRET_KEY}
+      expiration: ${WMS_JWT_TIME}
+      refresh-token:
+        expiration: ${WMS_JWT_REFRESH_TIME}
+
 spring:
   application:
     name: ${WMS_NAME}
@@ -18,3 +29,4 @@ springdoc:
   swagger-ui:
     path: /swagger-ui
     operationsSorter: method
+

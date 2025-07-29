@@ -1,9 +1,10 @@
 -- Fecha creación: 19/07/2025
--- MariaDB: 26/07/2025
+-- MariaDB: 27/07/2025
 
 -- Tabla Cliente
 CREATE TABLE Cliente (
   idCliente INT NOT NULL AUTO_INCREMENT,
+  nitCliente VARCHAR(20) NOT NULL,
   nombreCliente VARCHAR(50) NOT NULL,
   apellidoCliente VARCHAR(50) NOT NULL,
   correoCliente VARCHAR(100) NOT NULL,
@@ -140,6 +141,7 @@ CREATE TABLE DetalleVenta (
 -- Tabla Factura
 CREATE TABLE Factura (
   idFactura INT NOT NULL AUTO_INCREMENT,
+  serieFactura VARCHAR(20) NOT NULL,
   numeroFactura VARCHAR(20) NOT NULL,
   fechaFactura DATETIME NOT NULL,
   totalFactura DECIMAL(10,2) NOT NULL,
@@ -168,6 +170,7 @@ CREATE TABLE Descuento (
 -- Tabla Proveedor
 CREATE TABLE Proveedor (
   idProveedor INT NOT NULL AUTO_INCREMENT,
+  nitProveedor VARCHAR(20) NOT NULL,
   nombreProveedor VARCHAR(150) NOT NULL,
   correoProveedor VARCHAR(150) NOT NULL,
   telefonoProveedor VARCHAR(50) NOT NULL,
@@ -206,12 +209,28 @@ CREATE TABLE DetalleCompra (
   INDEX IX_Relationship18 (idProducto)
 );
 
+-- Tabla FacturaCompra
+CREATE TABLE FacturaCompra (
+  idFacturaCompra INT NOT NULL AUTO_INCREMENT,
+  serieFactura VARCHAR(20) NOT NULL,
+  numeroFactura VARCHAR(50) NOT NULL,
+  fechaEmision DATETIME NOT NULL,
+  totalFactura DECIMAL(10,2) NOT NULL,
+  estado BOOLEAN NOT NULL,
+  createdAt TIMESTAMP NOT NULL,
+  updatedAt TIMESTAMP NOT NULL,
+  idCompra INT,
+  PRIMARY KEY (idFacturaCompra),
+  INDEX IX_Relationship28 (idCompra)
+);
+
 -- Tabla Token
 CREATE TABLE Token (
   idToken INT NOT NULL AUTO_INCREMENT,
-  token VARCHAR(250) NOT NULL,
-  fechaExpiracion DATETIME NOT NULL,
-  estado BOOLEAN NOT NULL,
+  token VARCHAR(500) NOT NULL,
+  tipoToken VARCHAR(255) NOT NULL,
+  revocado BOOLEAN NOT NULL,
+  expirado BOOLEAN NOT NULL,
   createdAt TIMESTAMP NOT NULL,
   updatedAt TIMESTAMP NOT NULL,
   idUsuario INT,
@@ -237,3 +256,4 @@ ALTER TABLE Movimiento ADD CONSTRAINT Relationship22 FOREIGN KEY (idCompra) REFE
 ALTER TABLE DetalleVenta ADD CONSTRAINT Relationship23 FOREIGN KEY (idProducto) REFERENCES Producto(idProducto) ON DELETE RESTRICT ON UPDATE RESTRICT;
 ALTER TABLE Token ADD CONSTRAINT Relationship24 FOREIGN KEY (idUsuario) REFERENCES Usuario(idUsuario) ON DELETE RESTRICT ON UPDATE RESTRICT;
 ALTER TABLE Descuento ADD CONSTRAINT Relationship25 FOREIGN KEY (idProducto) REFERENCES Producto(idProducto) ON DELETE RESTRICT ON UPDATE RESTRICT;
+ALTER TABLE FacturaCompra ADD CONSTRAINT Relationship28 FOREIGN KEY (idCompra) REFERENCES Compra(idCompra) ON DELETE RESTRICT ON UPDATE RESTRICT;

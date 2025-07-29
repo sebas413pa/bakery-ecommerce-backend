@@ -33,13 +33,20 @@ dependencies {
     implementation(libs.spring.starter.jdbc)
     implementation(libs.spring.starter.web)
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation(libs.spring.starter.jpa)
+    implementation(libs.spring.starter.security)
     implementation(libs.springdoc.base)
+
+    implementation(libs.jjwt.api)
+    implementation(libs.jjwt.impl)
+    implementation(libs.jjwt.jackson)
 
     compileOnly(libs.lombok)
     runtimeOnly(libs.maridb.client)
     annotationProcessor(libs.lombok)
 
     testImplementation(libs.spring.starter.test)
+    testImplementation(libs.spring.starter.security)
     testRuntimeOnly(libs.junit)
 }
 
