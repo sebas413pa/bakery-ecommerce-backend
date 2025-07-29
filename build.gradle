@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.boot.management)
 }
-// prueba primer pr
+
 group = 'org.wms'
 version = '0.0.1'
 
@@ -15,7 +15,18 @@ application {
 
 java {
     toolchain {
-	languageVersion = JavaLanguageVersion.of(21)
+        String javaVersion = findProperty("javaVersion")
+        boolean debug = Boolean.valueOf(System.getenv("WMS_DEBUG"));
+
+        try {
+            languageVersion = JavaLanguageVersion.of(Integer.parseInt(javaVersion.substring(5)))
+            if (debug) {
+                println("JAVA_VERSION=" + javaVersion.substring(5))
+            }
+        } catch (NumberFormatException e) {
+            languageVersion = JavaLanguageVersion.of(17)
+            println("JAVA_VERSION= --Default 17")
+        }
     }
 }
 
@@ -32,7 +43,6 @@ repositories {
 dependencies {
     implementation(libs.spring.starter.jdbc)
     implementation(libs.spring.starter.web)
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
     implementation(libs.spring.starter.jpa)
     implementation(libs.spring.starter.security)
     implementation(libs.springdoc.base)
