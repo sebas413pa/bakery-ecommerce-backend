@@ -209,9 +209,10 @@ CREATE TABLE DetalleCompra (
 -- Tabla Token
 CREATE TABLE Token (
   idToken INT NOT NULL AUTO_INCREMENT,
-  token VARCHAR(250) NOT NULL,
-  fechaExpiracion DATETIME NOT NULL,
-  estado BOOLEAN NOT NULL,
+  token VARCHAR(500) NOT NULL,
+  tipoToken VARCHAR(255) NOT NULL,
+  revocado BOOLEAN NOT NULL,
+  expirado BOOLEAN NOT NULL,
   createdAt TIMESTAMP NOT NULL,
   updatedAt TIMESTAMP NOT NULL,
   idUsuario INT,
