@@ -70,7 +70,7 @@ public final class Checks {
      * @return {@code true} si es válido, de lo contrario {@code false} no 
      * corresponde
      */
-    public static boolean checkAuthPath(String path) {
+    public static boolean checkAuthPath(String path) {        
         if (Objects.requireNonNull(path).contains("/api/auth")) {
             return true;
         }

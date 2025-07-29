@@ -140,9 +140,9 @@ public class JwtService {
      */
     private String buildToken(User user, long expiration) {
         return Jwts.builder()
-                .id(Long.toHexString(user.getId()))
-                .claims(Map.of("name", user.getName()))
-                .subject(Long.toBinaryString(user.getRol().getId()))
+                .id(Long.toBinaryString(user.getId()))
+                .claims(Map.of("ri", Long.toBinaryString(user.getRol().getId())))
+                .subject(user.getName())
                 .issuedAt(new Date(System.currentTimeMillis()))
                 .expiration(new Date(System.currentTimeMillis() + expiration))
                 .signWith(getNewSecretKey())
