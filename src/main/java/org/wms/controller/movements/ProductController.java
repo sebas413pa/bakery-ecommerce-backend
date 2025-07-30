@@ -1,14 +1,12 @@
-package org.wms.controller;
+package org.wms.controller.movements;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import org.wms.dto.ProductDto;
-import org.wms.dto.ProviderDto;
-import org.wms.model.Product;
-import org.wms.model.Provider;
-import org.wms.service.ProductService;
+import org.wms.dto.movements.ProductDto;
+import org.wms.model.movements.Product;
+import org.wms.service.movements.ProductService;
 import org.wms.util.ApiResponse;
 
 import java.util.List;

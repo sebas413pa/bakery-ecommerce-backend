@@ -1,10 +1,10 @@
-package org.wms.service;
+package org.wms.service.movements;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.wms.dto.CategoryDto;
-import org.wms.model.Category;
-import org.wms.repository.CategoryRepository;
+import org.wms.dto.movements.CategoryDto;
+import org.wms.model.movements.Category;
+import org.wms.repository.movements.CategoryRepository;
 
 import java.time.LocalDateTime;
 import java.util.List;

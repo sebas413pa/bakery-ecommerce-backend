@@ -1,5 +1,4 @@
-package org.wms.model;
-import com.fasterxml.jackson.annotation.JsonIgnore;
+package org.wms.model.purchases;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.List;

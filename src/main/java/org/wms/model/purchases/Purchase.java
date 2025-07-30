@@ -1,6 +1,5 @@
-package org.wms.model;
+package org.wms.model.purchases;
 import jakarta.persistence.*;
-import org.springframework.cglib.core.Local;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -15,8 +14,6 @@ public class Purchase {
     @Column(name = "idCompra")
     private Integer idPurchase;
 
-    @Column(name ="numeroFactura", length = 150, nullable = false)
-    private String invoiceNumber;
 
     @Column(name = "fechaCompra", nullable = false)
     private LocalDate purchaseDate;
@@ -45,14 +42,6 @@ public class Purchase {
 
     public void setIdPurchase(Integer idPurchase) {
         this.idPurchase = idPurchase;
-    }
-
-    public String getInvoiceNumber() {
-        return invoiceNumber;
-    }
-
-    public void setInvoiceNumber(String invoiceNumber) {
-        this.invoiceNumber = invoiceNumber;
     }
 
     public LocalDate getPurchaseDate() {

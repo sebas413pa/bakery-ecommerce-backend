@@ -1,6 +1,6 @@
-package org.wms.dto;
-import org.wms.model.Provider;
-import org.wms.model.Purchase;
+package org.wms.dto.purchases;
+import org.wms.model.purchases.Provider;
+import org.wms.model.purchases.Purchase;
 
 import java.util.List;
 

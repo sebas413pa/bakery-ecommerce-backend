@@ -1,11 +1,11 @@
-package org.wms.controller;
+package org.wms.controller.movements;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.wms.dto.CategoryDto;
-import org.wms.model.Category;
-import org.wms.service.CategoryService;
+import org.wms.dto.movements.CategoryDto;
+import org.wms.model.movements.Category;
+import org.wms.service.movements.CategoryService;
 import org.wms.util.ApiResponse;
 
 import java.util.List;

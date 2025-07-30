@@ -1,12 +1,11 @@
-package org.wms.controller;
+package org.wms.controller.purchases;
 
-import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.wms.dto.PurchaseDto;
-import org.wms.model.Purchase;
-import org.wms.service.PurchaseService;
+import org.wms.dto.purchases.PurchaseDto;
+import org.wms.model.purchases.Purchase;
+import org.wms.service.purchases.PurchaseService;
 import org.wms.util.ApiResponse;
 import java.util.List;
 import java.util.Optional;

@@ -1,6 +1,4 @@
-package org.wms.dto;
-
-import org.wms.model.Product;
+package org.wms.dto.purchases;
 
 import java.math.BigDecimal;
 

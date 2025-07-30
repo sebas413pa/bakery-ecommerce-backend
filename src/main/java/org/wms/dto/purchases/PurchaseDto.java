@@ -1,5 +1,5 @@
-package org.wms.dto;
-import org.wms.model.Purchase;
+package org.wms.dto.purchases;
+import org.wms.model.purchases.Purchase;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -7,7 +7,6 @@ import java.util.List;
 
 public class PurchaseDto {
     private Integer idPurchase;
-    private String invoiceNumber;
     private LocalDate  purchaseDate;
     private BigDecimal totalAmount;
     private Integer idProvider;
@@ -19,7 +18,6 @@ public class PurchaseDto {
 
     public PurchaseDto(Purchase purchase) {
         this.idPurchase = purchase.getIdPurchase();
-        this.invoiceNumber = purchase.getInvoiceNumber();
         this.purchaseDate = purchase.getPurchaseDate();
         this.totalAmount = purchase.getTotalAmount();
         this.idProvider = purchase.getProvider().getIdProvider();
@@ -43,14 +41,6 @@ public class PurchaseDto {
 
     public void setIdPurchase(Integer idPurchase) {
         this.idPurchase = idPurchase;
-    }
-
-    public String getInvoiceNumber() {
-        return invoiceNumber;
-    }
-
-    public void setInvoiceNumber(String invoiceNumber) {
-        this.invoiceNumber = invoiceNumber;
     }
 
     public LocalDate getPurchaseDate() {

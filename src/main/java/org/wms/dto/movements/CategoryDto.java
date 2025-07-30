@@ -1,7 +1,6 @@
-package org.wms.dto;
+package org.wms.dto.movements;
 
-import jakarta.persistence.Entity;
-import org.wms.model.Category;
+import org.wms.model.movements.Category;
 
 public class CategoryDto {
     private Integer idCategory;

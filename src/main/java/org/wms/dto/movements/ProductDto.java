@@ -1,6 +1,6 @@
-package org.wms.dto;
+package org.wms.dto.movements;
 
-import org.wms.model.Product;
+import org.wms.model.movements.Product;
 
 import java.math.BigDecimal;
 

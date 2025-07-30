@@ -1,4 +1,4 @@
-package org.wms.model;
+package org.wms.model.movements;
 
 import jakarta.persistence.*;
 

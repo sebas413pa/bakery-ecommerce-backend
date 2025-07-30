@@ -1,14 +1,13 @@
-package org.wms.service;
+package org.wms.service.movements;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import org.wms.dto.ProductDto;
-import org.wms.model.Category;
-import org.wms.model.Product;
-import org.wms.model.Provider;
-import org.wms.repository.CategoryRepository;
-import org.wms.repository.ProductRepository;
+import org.wms.dto.movements.ProductDto;
+import org.wms.model.movements.Category;
+import org.wms.model.movements.Product;
+import org.wms.repository.movements.CategoryRepository;
+import org.wms.repository.movements.ProductRepository;
 
 import java.io.File;
 import java.io.IOException;

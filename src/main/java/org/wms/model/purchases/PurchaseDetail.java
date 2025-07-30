@@ -1,6 +1,7 @@
-package org.wms.model;
+package org.wms.model.purchases;
 
 import jakarta.persistence.*;
+import org.wms.model.movements.Product;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

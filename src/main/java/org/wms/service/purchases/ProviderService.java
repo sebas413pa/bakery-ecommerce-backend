@@ -1,9 +1,9 @@
-package org.wms.service;
+package org.wms.service.purchases;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.wms.dto.ProviderDto;
-import org.wms.model.Provider;
-import org.wms.repository.ProviderRepository;
+import org.wms.dto.purchases.ProviderDto;
+import org.wms.model.purchases.Provider;
+import org.wms.repository.purchases.ProviderRepository;
 
 import java.util.List;
 import java.util.Optional;

@@ -1,7 +1,6 @@
-package org.wms.model;
+package org.wms.model.movements;
 
 import jakarta.persistence.*;
-import org.springframework.cglib.core.Local;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

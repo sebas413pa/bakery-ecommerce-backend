@@ -184,7 +184,6 @@ CREATE TABLE Proveedor (
 -- Tabla Compra
 CREATE TABLE Compra (
   idCompra INT NOT NULL AUTO_INCREMENT,
-  numeroFactura VARCHAR(150) NOT NULL,
   fechaCompra DATETIME NOT NULL,
   totalCompra DECIMAL(10,2) NOT NULL,
   estado BOOLEAN NOT NULL,

@@ -1,23 +1,18 @@
-package org.wms.service;
+package org.wms.service.purchases;
 
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cglib.core.Local;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.wms.dto.ProviderDto;
-import org.wms.dto.PurchaseDetailDto;
-import org.wms.dto.PurchaseDto;
-import org.wms.model.Product;
-import org.wms.model.Provider;
-import org.wms.model.Purchase;
-import org.wms.model.PurchaseDetail;
-import org.wms.repository.ProductRepository;
-import org.wms.repository.ProviderRepository;
-import org.wms.repository.PurchaseDetailRepository;
-import org.wms.repository.PurchaseRepository;
+import org.wms.dto.purchases.PurchaseDetailDto;
+import org.wms.dto.purchases.PurchaseDto;
+import org.wms.model.movements.Product;
+import org.wms.model.purchases.Provider;
+import org.wms.model.purchases.Purchase;
+import org.wms.model.purchases.PurchaseDetail;
+import org.wms.repository.movements.ProductRepository;
+import org.wms.repository.purchases.ProviderRepository;
+import org.wms.repository.purchases.PurchaseDetailRepository;
+import org.wms.repository.purchases.PurchaseRepository;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -60,7 +55,6 @@ public class PurchaseService {
         }
 
         Purchase newPurchase = new Purchase();
-        newPurchase.setInvoiceNumber(dto.getInvoiceNumber());
         newPurchase.setPurchaseDate(dto.getPurchaseDate());
         newPurchase.setTotalAmount(dto.getTotalAmount());
         newPurchase.setProvider(provider);
