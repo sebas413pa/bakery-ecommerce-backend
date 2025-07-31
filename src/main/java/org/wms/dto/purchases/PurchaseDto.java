@@ -1,4 +1,5 @@
 package org.wms.dto.purchases;
+import org.wms.model.purchases.Provider;
 import org.wms.model.purchases.Purchase;
 
 import java.math.BigDecimal;
@@ -9,7 +10,7 @@ public class PurchaseDto {
     private Integer idPurchase;
     private LocalDate  purchaseDate;
     private BigDecimal totalAmount;
-    private Integer idProvider;
+    private ProviderDto provider;
     private List<PurchaseDetailDto> details;
 
     public PurchaseDto() {
@@ -20,7 +21,7 @@ public class PurchaseDto {
         this.idPurchase = purchase.getIdPurchase();
         this.purchaseDate = purchase.getPurchaseDate();
         this.totalAmount = purchase.getTotalAmount();
-        this.idProvider = purchase.getProvider().getIdProvider();
+        this.provider = new ProviderDto(purchase.getProvider());
         if (purchase.getDetails() != null) {
             this.details = purchase.getDetails().stream()
                     .map(detail -> {
@@ -59,12 +60,12 @@ public class PurchaseDto {
         this.totalAmount = totalAmount;
     }
 
-    public Integer getIdProvider() {
-        return idProvider;
+    public ProviderDto getProvider() {
+        return provider;
     }
 
-    public void setIdProvider(Integer idProvider) {
-        this.idProvider = idProvider;
+    public void setProvider(ProviderDto provider) {
+        this.provider = provider;
     }
 
     public List<PurchaseDetailDto> getDetails() {

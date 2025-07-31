@@ -26,11 +26,17 @@ public class ProductService {
 
     public List<ProductDto> listAll() {
         return productRepository.findAll()
+                .stream().map(ProductDto::new)
+                .toList();
+    }
+    public List<ProductDto> catalog() {
+        return productRepository.findAll()
                 .stream()
                 .filter(Product::getStatus)
                 .map(ProductDto::new)
                 .toList();
     }
+
     public Optional<ProductDto> listById(Integer idProduct){
         return productRepository.findById(idProduct).map(ProductDto::new);
     }
@@ -112,6 +118,13 @@ public class ProductService {
         }
 
         return productRepository.save(updatedProduct);
+    }
+    public void activate(Integer idProduct){
+        Product deactivatedProduct = productRepository.findById(idProduct)
+                .orElseThrow(()-> new RuntimeException("Product not found"));
+        deactivatedProduct.setStatus(true);
+        deactivatedProduct.setUpdatedAt(LocalDateTime.now());
+        productRepository.save(deactivatedProduct);
     }
     public void deactivate(Integer idProduct){
         Product deactivatedProduct = productRepository.findById(idProduct)

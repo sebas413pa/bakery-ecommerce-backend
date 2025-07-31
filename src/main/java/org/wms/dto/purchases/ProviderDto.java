@@ -11,7 +11,6 @@ public class ProviderDto {
     private String email;
     private String phone;
     private String address;
-    private List<PurchaseDto> purchases;
 
     public ProviderDto() {
     }
@@ -24,12 +23,7 @@ public class ProviderDto {
         this.phone = provider.getPhone();
         this.address = provider.getAddress();
 
-        if (provider.getPurchases() != null) {
-            this.purchases = provider.getPurchases().stream()
-                    .filter(Purchase::getStatus)
-                    .map(PurchaseDto::new)
-                    .toList();
-        }
+
     }
 
     public Integer getIdProvider() {
@@ -60,11 +54,4 @@ public class ProviderDto {
     public String getAddress() { return address; }
     public void setAddress(String address) { this.address = address; }
 
-    public List<PurchaseDto> getPurchases() {
-        return purchases;
-    }
-
-    public void setPurchases(List<PurchaseDto> purchases) {
-        this.purchases = purchases;
-    }
 }

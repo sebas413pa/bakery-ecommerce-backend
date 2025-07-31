@@ -36,9 +36,6 @@ public class Provider {
     @Column(name = "updatedAt", nullable = false)
     private LocalDateTime updatedAt;
 
-    @OneToMany(mappedBy = "provider")
-
-    private List<Purchase> purchases;
 
     public Integer getIdProvider() {
         return idProvider;
@@ -112,12 +109,6 @@ public class Provider {
         this.updatedAt = updatedAt;
     }
 
-    public List<Purchase> getPurchases() {
-        return purchases;
-    }
 
-    public void setPurchases(List<Purchase> purchases) {
-        this.purchases = purchases;
-    }
 
 }
