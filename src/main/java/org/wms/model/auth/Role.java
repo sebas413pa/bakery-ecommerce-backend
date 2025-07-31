@@ -32,14 +32,12 @@ package org.wms.model.auth;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 import java.util.Date;
-import java.util.List;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -65,7 +63,7 @@ public class Role {
     // *************************************************************************
     // variables
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idRol")
     private Long id;
     
@@ -75,8 +73,8 @@ public class Role {
     @Column(name = "estado")
     private boolean status;
     
-    @OneToMany(targetEntity = Role.class, fetch = FetchType.LAZY)
-    private List<User> users;
+    //@OneToMany(targetEntity = Role.class, fetch = FetchType.LAZY)
+    //private Set<User> users;
     
     @CreatedDate
     private Date createdAt;

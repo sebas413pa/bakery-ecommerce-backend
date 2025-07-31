@@ -101,6 +101,7 @@ CREATE TABLE Movimiento (
   idTipoMovimiento INT,
   idVenta INT,
   idCompra INT,
+  estado BOOLEAN NOT NULL,
   PRIMARY KEY (idMovimiento),
   INDEX IX_Relationship4 (idInventario),
   INDEX IX_Relationship5 (idUsuario),
