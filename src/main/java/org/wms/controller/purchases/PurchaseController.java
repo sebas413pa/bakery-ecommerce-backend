@@ -20,7 +20,7 @@ public class PurchaseController {
     private PurchaseService purchaseService;
     @GetMapping("/list")
     public ResponseEntity<?> listAll() {
-        List<PurchaseDto> list = purchaseService.listAll();
+        List<PurchaseBillDto> list = purchaseService.listAll();
         return ResponseEntity.ok(new ApiResponse<>("Purchases found",list));
     }
     @GetMapping("/listById/{idPurchase}")
