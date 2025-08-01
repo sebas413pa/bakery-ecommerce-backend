@@ -16,7 +16,7 @@ application {
 java {
     toolchain {
         String javaVersion = findProperty("javaVersion")
-        boolean debug = Boolean.valueOf(System.getenv("WMS_DEBUG"));
+        boolean debug = Boolean.valueOf(System.getenv("WMS_DEBUG"))
 
         try {
             languageVersion = JavaLanguageVersion.of(Integer.parseInt(javaVersion.substring(5)))

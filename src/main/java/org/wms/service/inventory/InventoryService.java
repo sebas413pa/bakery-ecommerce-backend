@@ -37,7 +37,7 @@ import org.springframework.stereotype.Service;
 import org.wms.dto.inventory.InventoryDto;
 import org.wms.model.inventory.Inventory;
 import org.wms.repository.inventory.InventoryRepository;
-import org.wms.repository.ProductRepository;
+import org.wms.repository.movements.ProductRepository;
 
 /**
  * @author wil
