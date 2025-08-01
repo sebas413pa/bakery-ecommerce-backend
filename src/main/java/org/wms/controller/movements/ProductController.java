@@ -1,14 +1,12 @@
-package org.wms.controller;
+package org.wms.controller.movements;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import org.wms.dto.ProductDto;
-import org.wms.dto.ProviderDto;
-import org.wms.model.Product;
-import org.wms.model.Provider;
-import org.wms.service.ProductService;
+import org.wms.dto.movements.ProductDto;
+import org.wms.model.movements.Product;
+import org.wms.service.movements.ProductService;
 import org.wms.util.ApiResponse;
 
 import java.util.List;
@@ -22,6 +20,11 @@ public class ProductController {
     @GetMapping("/list")
     public ResponseEntity<?> listAll(){
         List<ProductDto> list = productService.listAll();
+        return ResponseEntity.ok(new ApiResponse<>("Products found", list));
+    }
+    @GetMapping("/catalog")
+    public ResponseEntity<?> catalog(){
+        List<ProductDto> list = productService.catalog();
         return ResponseEntity.ok(new ApiResponse<>("Products found", list));
     }
     @GetMapping("/listById/{idProduct}")
@@ -74,7 +77,7 @@ public class ProductController {
                     new ApiResponse<>("Failed to update Product"));
         }
     }
-    @PutMapping("/deactivate/{idProduct}")
+    @PatchMapping("/deactivate/{idProduct}")
     public ResponseEntity<?> deactivate(@PathVariable Integer idProduct) {
         try {
             productService.deactivate(idProduct);
@@ -87,6 +90,22 @@ public class ProductController {
             }
             return ResponseEntity.badRequest().body(
                     new ApiResponse<>("Failed to deactivate product")
+            );
+        }
+    }
+    @PatchMapping("/activate/{idProduct}")
+    public ResponseEntity<?> activate(@PathVariable Integer idProduct) {
+        try {
+            productService.activate(idProduct);
+            return ResponseEntity.ok(new ApiResponse<>("Product activated successfully"));
+        } catch (RuntimeException e) {
+            if (e.getMessage().equals("Product not found")) {
+                return ResponseEntity.status(404).body(
+                        new ApiResponse<>("Product not found")
+                );
+            }
+            return ResponseEntity.badRequest().body(
+                    new ApiResponse<>("Failed to activate product")
             );
         }
     }

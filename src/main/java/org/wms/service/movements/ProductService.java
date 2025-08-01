@@ -1,14 +1,13 @@
-package org.wms.service;
+package org.wms.service.movements;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import org.wms.dto.ProductDto;
-import org.wms.model.Category;
-import org.wms.model.Product;
-import org.wms.model.Provider;
-import org.wms.repository.CategoryRepository;
-import org.wms.repository.ProductRepository;
+import org.wms.dto.movements.ProductDto;
+import org.wms.model.movements.Category;
+import org.wms.model.movements.Product;
+import org.wms.repository.movements.CategoryRepository;
+import org.wms.repository.movements.ProductRepository;
 
 import java.io.File;
 import java.io.IOException;
@@ -27,11 +26,17 @@ public class ProductService {
 
     public List<ProductDto> listAll() {
         return productRepository.findAll()
+                .stream().map(ProductDto::new)
+                .toList();
+    }
+    public List<ProductDto> catalog() {
+        return productRepository.findAll()
                 .stream()
                 .filter(Product::getStatus)
                 .map(ProductDto::new)
                 .toList();
     }
+
     public Optional<ProductDto> listById(Integer idProduct){
         return productRepository.findById(idProduct).map(ProductDto::new);
     }
@@ -113,6 +118,13 @@ public class ProductService {
         }
 
         return productRepository.save(updatedProduct);
+    }
+    public void activate(Integer idProduct){
+        Product deactivatedProduct = productRepository.findById(idProduct)
+                .orElseThrow(()-> new RuntimeException("Product not found"));
+        deactivatedProduct.setStatus(true);
+        deactivatedProduct.setUpdatedAt(LocalDateTime.now());
+        productRepository.save(deactivatedProduct);
     }
     public void deactivate(Integer idProduct){
         Product deactivatedProduct = productRepository.findById(idProduct)

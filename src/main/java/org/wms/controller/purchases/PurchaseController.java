@@ -1,12 +1,14 @@
-package org.wms.controller;
+package org.wms.controller.purchases;
 
-import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.wms.dto.PurchaseDto;
-import org.wms.model.Purchase;
-import org.wms.service.PurchaseService;
+import org.wms.dto.purchases.DateRangeDto;
+import org.wms.dto.purchases.PurchaseBillDto;
+import org.wms.dto.purchases.PurchaseDto;
+import org.wms.dto.purchases.PurchaseRequestDto;
+import org.wms.model.purchases.Purchase;
+import org.wms.service.purchases.PurchaseService;
 import org.wms.util.ApiResponse;
 import java.util.List;
 import java.util.Optional;
@@ -33,10 +35,9 @@ public class PurchaseController {
         }
     }
     @PostMapping("/create")
-    public ResponseEntity<?> create(@RequestBody PurchaseDto dto) {
+    public ResponseEntity<?> create(@RequestBody PurchaseRequestDto dto) {
         try {
-            Purchase purchase = purchaseService.create(dto);
-            PurchaseDto responseDto = new PurchaseDto(purchase);
+            PurchaseBillDto responseDto = purchaseService.create(dto);
             return ResponseEntity.ok(new ApiResponse<>("Purchase created successfully", responseDto));
         } catch (RuntimeException e) {
             if (e.getMessage().equals("Provider not found")) {
@@ -55,6 +56,13 @@ public class PurchaseController {
             );
         }
     }
+    @PostMapping("/reportByDates")
+    public ResponseEntity<?> reportByDateRange(@RequestBody DateRangeDto range){
+        List<PurchaseBillDto> report = purchaseService.getReportByDateRange(
+                range.getStartDate(), range.getEndDate());
+        return ResponseEntity.ok(new ApiResponse<>("Report generated", report));
+    }
+
     @PutMapping("/deactivate/{idPurchase}")
     public ResponseEntity<?> deactivate(@PathVariable Integer idPurchase){
         try{
