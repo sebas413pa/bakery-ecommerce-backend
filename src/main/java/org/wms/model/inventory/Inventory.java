@@ -46,7 +46,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
-import org.wms.model.Product;
+import org.wms.model.movements.Product;
 
 /**
  * @author wil
