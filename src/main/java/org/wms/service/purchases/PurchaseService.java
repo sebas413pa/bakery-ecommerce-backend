@@ -40,11 +40,11 @@ public class PurchaseService {
     @Autowired
     private PurchaseBillRepository purchaseBillRepository;
 
-    public List<PurchaseDto> listAll() {
-        return purchaseRepository.findAll()
+    public List<PurchaseBillDto> listAll() {
+        return purchaseBillRepository.findAll()
                 .stream()
-                .filter(Purchase::getStatus)
-                .map(PurchaseDto::new)
+                .filter(PurchaseBill::getStatus)
+                .map(PurchaseBillDto::new)
                 .toList();
     }
     public Optional<PurchaseDto> listById(Integer idPurchase){

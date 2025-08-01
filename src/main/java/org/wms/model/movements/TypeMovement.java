@@ -71,9 +71,6 @@ public class TypeMovement {
     @Column(name = "estado")
     public boolean status;
     
-    //@OneToMany(targetEntity = TypeMovement.class, cascade = CascadeType.ALL, orphanRemoval = true)
-    //private List<Transaction> transactions;
-    
     @CreatedDate
     private Date createdAt;
 
