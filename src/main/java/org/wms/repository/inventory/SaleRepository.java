@@ -33,9 +33,12 @@ package org.wms.repository.inventory;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.wms.model.inventory.Sale;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 /**
  * @author wil
  */
 public interface SaleRepository extends JpaRepository<Sale, Long> {
-    
+    List<Sale> findBySaleDateBetween(LocalDateTime startDate, LocalDateTime endDate);
 }
