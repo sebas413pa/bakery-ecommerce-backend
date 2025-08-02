@@ -38,7 +38,7 @@ import org.wms.dto.movements.TransactionDto;
 import org.wms.model.movements.Transaction;
 import org.wms.repository.inventory.InventoryRepository;
 import org.wms.repository.purchases.PurchaseRepository;
-import org.wms.repository.inventory.SaleRepository;
+import org.wms.repository.sale.SaleRepository;
 import org.wms.repository.movements.TransactionRepository;
 import org.wms.repository.movements.TypeMovementRepository;
 import org.wms.repository.auth.UserRepository;

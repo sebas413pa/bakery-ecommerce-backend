@@ -3,7 +3,7 @@ package org.wms.service.sale;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.wms.dto.sale.InvoiceDto;
-import org.wms.model.inventory.Sale;
+import org.wms.model.sale.Sale;
 import org.wms.model.sale.Invoice;
 import org.wms.repository.sale.InvoiceRepository;
 

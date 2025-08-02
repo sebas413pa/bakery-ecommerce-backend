@@ -48,7 +48,7 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.wms.model.inventory.Inventory;
 import org.wms.model.purchases.Purchase;
-import org.wms.model.inventory.Sale;
+import org.wms.model.sale.Sale;
 import org.wms.model.auth.User;
 
 /**

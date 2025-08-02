@@ -1,7 +1,6 @@
 package org.wms.dto.sale;
 
-import org.wms.model.inventory.Sale;
-import org.wms.model.sale.SaleDetail;
+import org.wms.model.sale.Sale;
 import org.wms.model.sale.Invoice;
 
 import java.math.BigDecimal;

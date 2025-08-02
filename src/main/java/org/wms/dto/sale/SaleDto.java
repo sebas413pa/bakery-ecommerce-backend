@@ -3,7 +3,7 @@ package org.wms.dto.sale;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
-import org.wms.model.inventory.Sale;
+import org.wms.model.sale.Sale;
 
 public class SaleDto {
     private Long idSale;

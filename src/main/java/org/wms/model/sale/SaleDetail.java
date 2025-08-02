@@ -2,7 +2,7 @@ package org.wms.model.sale;
 
 import org.wms.model.movements.Product;
 import jakarta.persistence.*;
-import org.wms.model.inventory.Sale;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
