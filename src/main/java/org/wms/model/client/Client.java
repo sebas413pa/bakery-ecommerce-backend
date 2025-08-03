@@ -1,7 +1,7 @@
 package org.wms.model.client;
 
 import jakarta.persistence.*;
-import org.wms.model.inventory.Sale;
+import org.wms.model.sale.Sale;
 
 import java.time.LocalDateTime;
 import java.util.List;

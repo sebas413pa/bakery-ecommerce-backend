@@ -32,10 +32,12 @@ package org.wms.repository.inventory;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.wms.model.inventory.Inventory;
+import org.wms.model.movements.Product;
+import java.util.List;
 
 /**
  * @author wil
  */
 public interface InventoryRepository extends JpaRepository<Inventory, Long> {
-    
+    List<Inventory> findByProductAndStatusOrderByExpirationDateAsc(Product product, boolean status);
 }

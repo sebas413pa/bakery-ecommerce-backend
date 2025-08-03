@@ -32,10 +32,11 @@ package org.wms.repository.movements;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.wms.model.movements.TypeMovement;
+import java.util.Optional;
 
 /**
  * @author wil
  */
 public interface TypeMovementRepository extends JpaRepository<TypeMovement, Long> {
-    
+    Optional<TypeMovement> findByNameIgnoreCase(String name);
 }
