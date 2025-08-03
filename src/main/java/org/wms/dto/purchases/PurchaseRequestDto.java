@@ -3,18 +3,21 @@ package org.wms.dto.purchases;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
 public class PurchaseRequestDto {
     private String series;
     private String billNumber;
     private LocalDateTime issueDate;
-    private BigDecimal billTotal;
 
     private LocalDate purchaseDate;
     private BigDecimal totalAmount;
     private Integer idProvider;
-    private List<PurchaseDetailDto> details;
+    private List<PurchaseDetailRequestDto> details;
+
+    private Date movementDate;
+    private String reason;
 
     public String getSeries() {
         return series;
@@ -38,14 +41,6 @@ public class PurchaseRequestDto {
 
     public void setIssueDate(LocalDateTime issueDate) {
         this.issueDate = issueDate;
-    }
-
-    public BigDecimal getBillTotal() {
-        return billTotal;
-    }
-
-    public void setBillTotal(BigDecimal billTotal) {
-        this.billTotal = billTotal;
     }
 
     public LocalDate getPurchaseDate() {
@@ -72,11 +67,27 @@ public class PurchaseRequestDto {
         this.idProvider = idProvider;
     }
 
-    public List<PurchaseDetailDto> getDetails() {
+    public List<PurchaseDetailRequestDto> getDetails() {
         return details;
     }
 
-    public void setDetails(List<PurchaseDetailDto> details) {
+    public void setDetails(List<PurchaseDetailRequestDto> details) {
         this.details = details;
+    }
+
+    public Date getMovementDate() {
+        return movementDate;
+    }
+
+    public void setMovementDate(Date movementDate) {
+        this.movementDate = movementDate;
+    }
+
+    public String getReason() {
+        return reason;
+    }
+
+    public void setReason(String reason) {
+        this.reason = reason;
     }
 }

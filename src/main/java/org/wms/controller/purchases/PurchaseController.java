@@ -50,6 +50,16 @@ public class PurchaseController {
                         new ApiResponse<>("Product not found")
                 );
             }
+            if (e.getMessage().equals("User not found")) {
+                return ResponseEntity.status(404).body(
+                        new ApiResponse<>("User not found")
+                );
+            }
+            if (e.getMessage().equals("The total and the details don't match")) {
+                return ResponseEntity.status(404).body(
+                        new ApiResponse<>("The total and the details don't match")
+                );
+            }
 
             return ResponseEntity.badRequest().body(
                     new ApiResponse<>("Failed to create purchase")

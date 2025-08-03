@@ -3,22 +3,30 @@ package org.wms.service.purchases;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cglib.core.Local;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-import org.wms.dto.purchases.PurchaseBillDto;
-import org.wms.dto.purchases.PurchaseDetailDto;
-import org.wms.dto.purchases.PurchaseDto;
-import org.wms.dto.purchases.PurchaseRequestDto;
+import org.wms.dto.purchases.*;
+import org.wms.model.auth.User;
+import org.wms.model.inventory.Inventory;
 import org.wms.model.movements.Product;
+import org.wms.model.movements.Transaction;
+import org.wms.model.movements.TypeMovement;
 import org.wms.model.purchases.Provider;
 import org.wms.model.purchases.Purchase;
 import org.wms.model.purchases.PurchaseBill;
 import org.wms.model.purchases.PurchaseDetail;
+import org.wms.repository.auth.UserRepository;
+import org.wms.repository.inventory.InventoryRepository;
 import org.wms.repository.movements.ProductRepository;
+import org.wms.repository.movements.TransactionRepository;
 import org.wms.repository.purchases.ProviderRepository;
 import org.wms.repository.purchases.PurchaseBillRepository;
 import org.wms.repository.purchases.PurchaseDetailRepository;
 import org.wms.repository.purchases.PurchaseRepository;
 
+import javax.swing.text.html.Option;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -39,7 +47,12 @@ public class PurchaseService {
     private ProductRepository productRepository;
     @Autowired
     private PurchaseBillRepository purchaseBillRepository;
-
+    @Autowired
+    private InventoryRepository inventoryRepository;
+    @Autowired
+    private UserRepository userRepository;
+    @Autowired
+    private TransactionRepository transactionRepository;
     public List<PurchaseBillDto> listAll() {
         return purchaseBillRepository.findAll()
                 .stream()
@@ -64,13 +77,20 @@ public class PurchaseService {
         Provider provider = providerRepository.findById(dto.getIdProvider())
                 .orElseThrow(()->new RuntimeException("Provider not found"));
 
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = userRepository.findByUserName(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
         BigDecimal calculatedTotal = dto.getDetails().stream()
-                .map(detail -> detail.getUnitPrice().multiply(BigDecimal.valueOf(detail.getAmount())))
-                .reduce(BigDecimal.ZERO,BigDecimal::add);
+                .map(detail -> {
+                    Product product = productRepository.findById(detail.getIdProduct())
+                            .orElseThrow(() -> new RuntimeException("Product not found"));
+                    return product.getPurchasePrice().multiply(BigDecimal.valueOf(detail.getAmount()));
+                })
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         if (dto.getTotalAmount().compareTo(calculatedTotal) != 0) {
-            throw new RuntimeException((""));
+            throw new RuntimeException(("The total and the details don't match"));
         }
 
         Purchase newPurchase = new Purchase();
@@ -86,15 +106,35 @@ public class PurchaseService {
         Purchase savedPurchase = purchaseRepository.save(newPurchase);
 
         List<PurchaseDetail> details = new ArrayList<>();
-        for (PurchaseDetailDto detailDto : dto.getDetails()){
+        for (PurchaseDetailRequestDto detailDto : dto.getDetails()){
             PurchaseDetail detail = new PurchaseDetail();
             detail.setPurchase(savedPurchase);
 
             Product product = productRepository.findById(detailDto.getIdProduct())
                             .orElseThrow(()-> new RuntimeException("Product not found"));
+
+            Inventory newInventory = new Inventory();
+            newInventory.setProduct(product);
+            newInventory.setBatch(detailDto.getBatch());
+            newInventory.setExpirationDate(detailDto.getExpirationDate());
+            newInventory.setCurrentQuantity(detailDto.getAmount());
+            newInventory.setStatus(true);
+            Inventory savedInventory = inventoryRepository.save(newInventory);
+
+            Transaction newtransaction = new Transaction();
+            newtransaction.setInventory(savedInventory);
+            newtransaction.setAmount(detailDto.getAmount());
+            newtransaction.setMovementDate(dto.getMovementDate());
+            newtransaction.setReason(dto.getReason());
+            newtransaction.setUser(user);
+            newtransaction.setTypeMovement(new TypeMovement(2L));
+            newtransaction.setPurchase(savedPurchase);
+            newtransaction.setStatus(true);
+            transactionRepository.save(newtransaction);
+
             detail.setProduct(product);
             detail.setAmount(detailDto.getAmount());
-            detail.setUnitPrice(detailDto.getUnitPrice());
+            detail.setUnitPrice(product.getPurchasePrice());
             detail.setCreatedAt(LocalDateTime.now());
             detail.setUpdatedAt(LocalDateTime.now());
             details.add(detail);
@@ -106,7 +146,7 @@ public class PurchaseService {
         bill.setSeries(dto.getSeries());
         bill.setBillNumber(dto.getBillNumber());
         bill.setIssueDate(dto.getIssueDate());
-        bill.setBillTotal(dto.getTotalAmount());
+        bill.setBillTotal(savedPurchase.getTotalAmount());
         bill.setStatus(true);
         bill.setCreatedAt(LocalDateTime.now());
         bill.setUpdatedAt(LocalDateTime.now());

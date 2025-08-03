@@ -58,6 +58,10 @@ import org.springframework.data.annotation.LastModifiedDate;
 @Entity
 @Table(name = "TipoMovimiento")
 public class TypeMovement {
+
+    public TypeMovement(Long id) {
+        this.id = id;
+    }
     // *************************************************************************
     // variables
     @Id
