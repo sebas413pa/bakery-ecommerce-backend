@@ -8,6 +8,14 @@ application:
       expiration: ${WMS_JWT_TIME}
       refresh-token:
         expiration: ${WMS_JWT_REFRESH_TIME}
+    cors:
+      host: ${WMS_CLIENT_PROTOCOL}://${WMS_CLIENT_NAME}
+      methods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
 
 spring:
   application:
@@ -23,10 +31,11 @@ spring:
     hibernate:
       naming:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    open-in-view: false
+
 springdoc:
   api-docs:
     path: /api-docs
   swagger-ui:
     path: /swagger-ui
     operationsSorter: method
-
