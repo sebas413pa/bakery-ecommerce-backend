@@ -31,6 +31,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package org.wms.config.auth;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import lombok.RequiredArgsConstructor;
 
@@ -46,6 +47,8 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import org.wms.core.system.SysSettings;
 import org.wms.model.auth.Token;
@@ -69,6 +72,8 @@ public class SecurityConfig {
     private final AuthenticationProvider authenticationProvider;
     /** Repositorio de tokens. */
     private final TokenRepository tokenRepository;
+    /* Servicio de CORS */
+    private final CorsComponent whitelist;
     
     /**
      * Método encargado de aplicar los filtros para cada petición HTTP.
@@ -94,6 +99,9 @@ public class SecurityConfig {
         }
         http
                 .csrf(AbstractHttpConfigurer::disable)
+                .cors(httpSecurityCorsConfigurer -> {
+                    httpSecurityCorsConfigurer.configurationSource(websiteConfigurationSource());
+                })
                 .authorizeHttpRequests(req -> {
                     req.requestMatchers(
                             patterns.toArray(String[]::new)
@@ -118,6 +126,24 @@ public class SecurityConfig {
         return http.build();
     }
     
+    private UrlBasedCorsConfigurationSource websiteConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(Arrays.asList(
+                whitelist.getHost()
+        ));
+        configuration.setAllowedHeaders(Arrays.asList("*"));
+        configuration.setAllowedMethods(whitelist.getMethods());
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", configuration);
+
+        if (SysSettings.DEBUG.get(false)) {
+            apiLog("Client allowed (CORS):");
+            apiLogMore(" * Host:    " + whitelist.getHost());
+            apiLogMore(" * Methods: "  +whitelist.getMethods().toString());
+        }        
+        return source;
+    }
+    
     /**
      * Método encargado de cerrar una sesión activa.
      *
@@ -127,7 +153,7 @@ public class SecurityConfig {
         if (! checkBearer(token)) {
             throw new IllegalArgumentException("Ivalid Token");
         }
-        
+
         final String jwtToken = token.substring(7);
         final Token foundToken = tokenRepository.findByToken(jwtToken)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid Token"));

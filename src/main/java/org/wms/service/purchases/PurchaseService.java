@@ -60,8 +60,8 @@ public class PurchaseService {
                 .map(PurchaseBillDto::new)
                 .toList();
     }
-    public Optional<PurchaseDto> listById(Integer idPurchase){
-        return purchaseRepository.findById(idPurchase).map(PurchaseDto::new);
+    public Optional<PurchaseBillDto> listById(Integer idPurchase){
+        return purchaseBillRepository.findById(idPurchase).map(PurchaseBillDto::new);
     }
 
     public List<PurchaseBillDto> getReportByDateRange(LocalDateTime startDate, LocalDateTime endDate){

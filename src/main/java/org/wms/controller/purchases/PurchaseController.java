@@ -1,12 +1,14 @@
 package org.wms.controller.purchases;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.wms.dto.purchases.DateRangeDto;
-import org.wms.dto.purchases.PurchaseBillDto;
-import org.wms.dto.purchases.PurchaseDto;
-import org.wms.dto.purchases.PurchaseRequestDto;
+import org.wms.dto.purchases.*;
 import org.wms.model.purchases.Purchase;
 import org.wms.service.purchases.PurchaseService;
 import org.wms.util.ApiResponse;
@@ -15,17 +17,39 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/purchases")
+@Tag(name = "Purchases", description = "Routes that manage Purchases")
 public class PurchaseController {
     @Autowired
     private PurchaseService purchaseService;
+
+    @Operation(summary = "Get all purchases")
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "200",
+            description = "Purchases found",
+            content = @Content(mediaType = "application/json",
+                    schema = @Schema(implementation = PurchaseBillDto.class))
+    )
     @GetMapping("/list")
     public ResponseEntity<?> listAll() {
         List<PurchaseBillDto> list = purchaseService.listAll();
         return ResponseEntity.ok(new ApiResponse<>("Purchases found",list));
     }
+    @Operation(summary = "Get purchase by ID")
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "200",
+            description = "Purchase found",
+            content = @Content(mediaType = "application/json",
+                    schema = @Schema(implementation = PurchaseBillDto.class))
+    )
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "404",
+            description = "Purchase not found",
+            content = @Content
+    )
+
     @GetMapping("/listById/{idPurchase}")
     public ResponseEntity<?> listById(@PathVariable Integer idPurchase){
-        Optional<PurchaseDto> purchase = purchaseService.listById(idPurchase);
+        Optional<PurchaseBillDto> purchase = purchaseService.listById(idPurchase);
 
         if(purchase.isPresent()){
             return ResponseEntity.ok(new ApiResponse<>("Purchase found", purchase.get()));
@@ -34,6 +58,26 @@ public class PurchaseController {
             return ResponseEntity.status(404).body(new ApiResponse<>("Purchase not foud"));
         }
     }
+
+    @Operation(summary = "Create a new purchase")
+    @ApiResponses(value = {
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                    responseCode = "200",
+                    description = "Purchase created successfully",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = PurchaseBillDto.class))
+            ),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                    responseCode = "400",
+                    description = "Failed to create purchase",
+                    content = @Content
+            ),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                    responseCode = "404",
+                    description = "Provider/Product/User not found or mismatched totals",
+                    content = @Content
+            )
+    })
     @PostMapping("/create")
     public ResponseEntity<?> create(@RequestBody PurchaseRequestDto dto) {
         try {
@@ -66,12 +110,40 @@ public class PurchaseController {
             );
         }
     }
+
+    @Operation(summary = "Get purchase report")
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "200",
+            description = "Report generated",
+            content = @Content(mediaType = "application/json",
+                    schema = @Schema(implementation = PurchaseBillDto.class))
+    )
+
     @PostMapping("/reportByDates")
     public ResponseEntity<?> reportByDateRange(@RequestBody DateRangeDto range){
         List<PurchaseBillDto> report = purchaseService.getReportByDateRange(
                 range.getStartDate(), range.getEndDate());
         return ResponseEntity.ok(new ApiResponse<>("Report generated", report));
     }
+
+    @Operation(summary = "Deactivate a purchase by ID")
+    @ApiResponses(value = {
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                    responseCode = "200",
+                    description = "Purchase deactivated successfully",
+                    content = @Content
+            ),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                    responseCode = "404",
+                    description = "Purchase not found",
+                    content = @Content
+            ),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                    responseCode = "400",
+                    description = "Failed to deactivate purchase",
+                    content = @Content
+            )
+    })
 
     @PutMapping("/deactivate/{idPurchase}")
     public ResponseEntity<?> deactivate(@PathVariable Integer idPurchase){

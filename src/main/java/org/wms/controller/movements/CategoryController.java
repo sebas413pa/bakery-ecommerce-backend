@@ -1,5 +1,10 @@
 package org.wms.controller.movements;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,16 +18,30 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/categories")
+@Tag(name = "Categories", description = "Routes for category management")
 public class CategoryController {
 
     @Autowired
     private CategoryService categoryService;
+
+    @Operation(summary = "Get all categories")
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Categories found",
+            content = @Content(mediaType = "application/json",
+                    schema = @Schema(implementation = CategoryDto.class)))
 
     @GetMapping("/list")
     public ResponseEntity<?> listAll() {
         List<CategoryDto> list = categoryService.listAll();
         return ResponseEntity.ok(new ApiResponse<>("Categories found", list));
     }
+
+    @Operation(summary = "Get category by ID")
+    @io.swagger.v3.oas.annotations.responses.ApiResponses(value = {
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Category found",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = CategoryDto.class))),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Category not found", content = @Content)
+    })
 
     @GetMapping("/listById/{idCategory}")
     public ResponseEntity<?> listById(@PathVariable Integer idCategory) {
@@ -34,6 +53,14 @@ public class CategoryController {
             return ResponseEntity.status(404).body(new ApiResponse<>("Category not found"));
         }
     }
+
+    @Operation(summary = "Create a new category")
+    @ApiResponses(value = {
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Category created successfully",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = CategoryDto.class))),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Failed to create category", content = @Content)
+    })
 
     @PostMapping("/create")
     public ResponseEntity<?> create(@RequestBody CategoryDto dto) {
@@ -47,6 +74,15 @@ public class CategoryController {
             );
         }
     }
+
+    @Operation(summary = "Update a category by ID")
+    @ApiResponses(value = {
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Category updated",
+                    content = @Content(mediaType = "application/json",
+                            schema = @Schema(implementation = CategoryDto.class))),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Category not found", content = @Content),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Failed to update category", content = @Content)
+    })
 
     @PutMapping("/update/{idCategory}")
     public ResponseEntity<?> update(@PathVariable Integer idCategory, @RequestBody CategoryDto dto) {
@@ -65,6 +101,13 @@ public class CategoryController {
             );
         }
     }
+
+    @Operation(summary = "Deactivate a category by ID")
+    @ApiResponses(value = {
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Category deactivated successfully", content = @Content),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Category not found", content = @Content),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Failed to deactivate category", content = @Content)
+    })
 
     @PutMapping("/deactivate/{idCategory}")
     public ResponseEntity<?> deactivate(@PathVariable Integer idCategory) {
