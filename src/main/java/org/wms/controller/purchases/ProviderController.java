@@ -1,9 +1,15 @@
 package org.wms.controller.purchases;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.wms.dto.purchases.ProviderDto;
+import org.wms.model.auth.TokenResponse;
 import org.wms.model.purchases.Provider;
 import org.wms.service.purchases.ProviderService;
 import org.wms.util.ApiResponse;
@@ -13,16 +19,38 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/providers")
+@Tag(name = "Providers", description = "Routes for provider management")
 public class ProviderController {
 
     @Autowired
     private ProviderService providerService;
 
+
+    @Operation(summary = "Get all providers")
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "200",
+            description = "Providers found",
+            content = @Content(mediaType = "application/json",
+                    schema = @Schema(implementation = ProviderDto.class))
+    )
     @GetMapping("/list")
     public ResponseEntity<?> listAll() {
         List<ProviderDto> list = providerService.listAll();
         return ResponseEntity.ok(new ApiResponse<>("Providers found", list));
     }
+
+    @Operation(summary = "Get provider by ID")
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "200",
+            description = "Provider found",
+            content = @Content(mediaType = "application/json",
+                    schema = @Schema(implementation = ProviderDto.class))
+    )
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "404",
+            description = "Provider not found",
+            content = @Content
+    )
 
     @GetMapping("listById/{idProvider}")
     public ResponseEntity<?> listById(@PathVariable Integer idProvider) {
@@ -34,6 +62,19 @@ public class ProviderController {
             return ResponseEntity.status(404).body(new ApiResponse<>("Provider not found"));
         }
     }
+
+    @Operation(summary = "Create a new provider")
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "200",
+            description = "Provider created successfully",
+            content = @Content(mediaType = "application/json",
+                    schema = @Schema(implementation = ProviderDto.class))
+    )
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "400",
+            description = "Failed to create provider",
+            content = @Content
+    )
 
     @PostMapping("/create")
     public ResponseEntity<?> create(@RequestBody ProviderDto dto) {
@@ -47,6 +88,24 @@ public class ProviderController {
             );
         }
     }
+
+    @Operation(summary = "Update provider by ID")
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "200",
+            description = "Provider updated successfully",
+            content = @Content(mediaType = "application/json",
+                    schema = @Schema(implementation = ProviderDto.class))
+    )
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "404",
+            description = "Provider not found",
+            content = @Content
+    )
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "400",
+            description = "Failed to update provider",
+            content = @Content
+    )
 
     @PutMapping("/update/{idProvider}")
     public ResponseEntity<?> update(@PathVariable Integer idProvider, @RequestBody ProviderDto dto) {
@@ -65,6 +124,23 @@ public class ProviderController {
             );
         }
     }
+
+    @Operation(summary = "Deactivate a provider by ID")
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "200",
+            description = "Provider deactivated successfully",
+            content = @Content
+    )
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "404",
+            description = "Provider not found",
+            content = @Content
+    )
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+            responseCode = "400",
+            description = "Failed to deactivate provider",
+            content = @Content
+    )
 
     @PutMapping("/deactivate/{idProvider}")
     public ResponseEntity<?> deactivate(@PathVariable Integer idProvider) {
