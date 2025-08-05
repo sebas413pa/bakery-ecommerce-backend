@@ -10,7 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.wms.dto.movements.ProductDto;
-import org.wms.dto.purchases.ProviderDto;
+import org.wms.dto.movements.ProductRequestDto;
 import org.wms.model.movements.Product;
 import org.wms.service.movements.ProductService;
 import org.wms.util.ApiResponse;
@@ -30,7 +30,7 @@ public class ProductController {
             responseCode = "200",
             description = "Products found",
             content = @Content(mediaType = "application/json",
-                    schema = @Schema(implementation = ProductDto.class))
+                    schema = @Schema(implementation = ProductRequestDto.class))
     )
 
     @GetMapping("/list")
@@ -44,7 +44,7 @@ public class ProductController {
             responseCode = "200",
             description = "Product catalog found",
             content = @Content(mediaType = "application/json",
-                    schema = @Schema(implementation = ProductDto.class))
+                    schema = @Schema(implementation = ProductRequestDto.class))
     )
 
     @GetMapping("/catalog")
@@ -58,7 +58,7 @@ public class ProductController {
             responseCode = "200",
             description = "Product found",
             content = @Content(mediaType = "application/json",
-                    schema = @Schema(implementation = ProductDto.class))
+                    schema = @Schema(implementation = ProductRequestDto.class))
     )
     @io.swagger.v3.oas.annotations.responses.ApiResponse(
             responseCode = "404",
@@ -83,18 +83,18 @@ public class ProductController {
     @ApiResponses(value = {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Product created successfully",
                     content = @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = ProductDto.class))),
+                            schema = @Schema(implementation = ProductRequestDto.class))),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Failed to create product", content = @Content),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Category not found", content = @Content)
     })
     @PostMapping("/create")
     public ResponseEntity<?> createWithImage(
-            @RequestPart("product") ProductDto dto,
+            @RequestPart("product") ProductRequestDto dto,
             @RequestPart("image") MultipartFile imageFile
     ) {
         try {
             Product product = productService.create(dto, imageFile);
-            return ResponseEntity.ok(new ApiResponse<>("Product created successfully", new ProductDto(product)));
+            return ResponseEntity.ok(new ApiResponse<>("Product created successfully", new ProductRequestDto(product)));
         } catch (Exception e) {
             if(e.getMessage().equals("Category not found")){
                 return ResponseEntity.status(404).body(
@@ -110,7 +110,7 @@ public class ProductController {
     @ApiResponses(value = {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Product updated successfully",
                     content = @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = ProductDto.class))),
+                            schema = @Schema(implementation = ProductRequestDto.class))),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "Failed to update product", content = @Content),
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "404", description = "Product or Category not found", content = @Content)
     })
@@ -118,12 +118,12 @@ public class ProductController {
     @PutMapping("/update/{idProduct}")
     public ResponseEntity<?> updateWithImage(
             @PathVariable Integer idProduct,
-            @RequestPart("product") ProductDto dto,
+            @RequestPart("product") ProductRequestDto dto,
             @RequestPart(value = "image", required = false) MultipartFile imageFile
     ) {
         try {
             Product updatedProduct = productService.update(idProduct, dto, imageFile);
-            ProductDto responseDto = new ProductDto(updatedProduct);
+            ProductRequestDto responseDto = new ProductRequestDto(updatedProduct);
             return ResponseEntity.ok(new ApiResponse<>("Product updated successfully", responseDto));
         } catch (RuntimeException e) {
             if (e.getMessage().equals("Product not found")) {
