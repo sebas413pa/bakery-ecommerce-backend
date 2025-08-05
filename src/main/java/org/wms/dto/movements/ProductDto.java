@@ -12,6 +12,7 @@ public class ProductDto {
     private BigDecimal salePrice;
     private BigDecimal purchasePrice;
     private Integer idCategory;
+    private Boolean status;
 
     public ProductDto(){
 
@@ -24,6 +25,7 @@ public class ProductDto {
         this.salePrice = product.getSalePrice();
         this.purchasePrice = product.getPurchasePrice();
         this.idCategory = product.getCategory().getIdCategory();
+        this.status = product.getStatus();
     }
 
     public Integer getIdProduct() {
@@ -80,5 +82,13 @@ public class ProductDto {
 
     public void setIdCategory(Integer idCategory) {
         this.idCategory = idCategory;
+    }
+
+    public Boolean getStatus() {
+        return status;
+    }
+
+    public void setStatus(Boolean status) {
+        this.status = status;
     }
 }

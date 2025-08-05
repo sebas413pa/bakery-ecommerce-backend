@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import org.wms.dto.movements.ProductDto;
+import org.wms.dto.movements.ProductRequestDto;
 import org.wms.model.movements.Category;
 import org.wms.model.movements.Product;
 import org.wms.repository.movements.CategoryRepository;
@@ -40,7 +41,7 @@ public class ProductService {
     public Optional<ProductDto> listById(Integer idProduct){
         return productRepository.findById(idProduct).map(ProductDto::new);
     }
-    public Product create (ProductDto dto, MultipartFile imageFile) {
+    public Product create (ProductRequestDto dto, MultipartFile imageFile) {
         Category category = categoryRepository.findById(dto.getIdCategory())
                 .orElseThrow(() -> new RuntimeException("Category not found"));
 
@@ -72,7 +73,7 @@ public class ProductService {
 
         return productRepository.save(newProduct);
     }
-    public Product update(Integer idProduct, ProductDto dto, MultipartFile imageFile) {
+    public Product update(Integer idProduct, ProductRequestDto dto, MultipartFile imageFile) {
         Product updatedProduct = productRepository.findById(idProduct)
                 .orElseThrow(() -> new RuntimeException("Product not found"));
 
