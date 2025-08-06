@@ -53,6 +53,7 @@ public class PurchaseService {
     private UserRepository userRepository;
     @Autowired
     private TransactionRepository transactionRepository;
+    @Transactional
     public List<PurchaseBillDto> listAll() {
         return purchaseBillRepository.findAll()
                 .stream()
@@ -60,10 +61,12 @@ public class PurchaseService {
                 .map(PurchaseBillDto::new)
                 .toList();
     }
+    @Transactional
     public Optional<PurchaseBillDto> listById(Integer idPurchase){
         return purchaseBillRepository.findById(idPurchase).map(PurchaseBillDto::new);
     }
 
+    @Transactional
     public List<PurchaseBillDto> getReportByDateRange(LocalDateTime startDate, LocalDateTime endDate){
         List<PurchaseBill> bills = purchaseBillRepository.findByIssueDateBetween(startDate, endDate);
         return bills.stream()
