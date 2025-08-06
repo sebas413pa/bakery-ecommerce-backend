@@ -26,7 +26,7 @@ public class PurchaseDto {
             this.details = purchase.getDetails().stream()
                     .map(detail -> {
                         PurchaseDetailDto dto = new PurchaseDetailDto();
-                        dto.setIdProduct(detail.getProduct().getIdProduct());
+                        dto.setProduct(detail.getProduct());
                         dto.setAmount(detail.getAmount());
                         dto.setUnitPrice(detail.getUnitPrice());
                         return dto;

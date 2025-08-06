@@ -1,18 +1,20 @@
 package org.wms.dto.purchases;
 
+import org.wms.model.movements.Product;
+
 import java.math.BigDecimal;
 
 public class PurchaseDetailDto {
-    private Integer idProduct;
+    private Product product;
     private Integer amount;
     private BigDecimal unitPrice;
 
-    public Integer getIdProduct() {
-        return idProduct;
+    public Product getProduct() {
+        return product;
     }
 
-    public void setIdProduct(Integer idProduct) {
-        this.idProduct = idProduct;
+    public void setProduct(Product product) {
+        this.product = product;
     }
 
     public Integer getAmount() {
