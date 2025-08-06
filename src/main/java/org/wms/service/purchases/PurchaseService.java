@@ -57,7 +57,7 @@ public class PurchaseService {
     public List<PurchaseBillDto> listAll() {
         return purchaseBillRepository.findAll()
                 .stream()
-                .filter(PurchaseBill::getStatus)
+                .filter(bill -> bill.getPurchase() != null && bill.getPurchase().getStatus())
                 .map(PurchaseBillDto::new)
                 .toList();
     }
