@@ -63,6 +63,16 @@ public class ClientController {
             return ResponseEntity.status(404).body(new ApiResponse<>("Client not found"));
         }
     }
+    @Operation(
+            summary = "Get client by Nit number",
+            description = "Retrieves the details of a specific client using their NIT."
+    )
+    @GetMapping("/ByNit/{nit}")
+    public ResponseEntity<ClientDto> getByNIT(@PathVariable String nit) {
+        return clientService.findByNit(nit)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
 
     /**
      * Creates a new client using the provided data.

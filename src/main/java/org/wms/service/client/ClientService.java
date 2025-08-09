@@ -26,6 +26,9 @@ public class ClientService {
     public Optional<ClientDto> listById(Integer idClient) {
         return clientRepository.findById(idClient).map(ClientDto::new);
     }
+    public Optional<ClientDto> findByNit(String nit) {
+        return clientRepository.findByNit(nit).map(ClientDto::new);
+    }
 
     public Client create(ClientDto dto) {
         Client newClient = new Client();
@@ -52,4 +55,5 @@ public class ClientService {
         updatedClient.setUpdatedAt(LocalDateTime.now());
         return clientRepository.save(updatedClient);
     }
+
 }

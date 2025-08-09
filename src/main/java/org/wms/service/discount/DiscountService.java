@@ -31,6 +31,12 @@ public class DiscountService {
                 .map(DiscountDto::new)
                 .collect(Collectors.toList());
     }
+    public List<DiscountDto> listAllDiscounts() {
+        return discountRepository.findAll()
+                .stream()
+                .map(DiscountDto::new)
+                .collect(Collectors.toList());
+    }
 
     public Optional<DiscountDto> listById(Integer id) {
         return discountRepository.findById(id)

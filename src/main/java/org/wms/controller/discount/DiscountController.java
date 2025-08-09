@@ -41,6 +41,21 @@ public class DiscountController {
     }
 
     /**
+     * Retrieve all discounts(active and inactive).
+     *
+     * @return List of DiscountDto.
+     */
+    @Operation(
+            summary = "Get all discounts",
+            description = "Retrieve all discounts"
+    )
+    @GetMapping("/listAll")
+    public ResponseEntity<?> listAllDiscounts() {
+        List<DiscountDto> list = discountService.listAllDiscounts();
+        return ResponseEntity.ok(new ApiResponse<>("Discounts found", list));
+    }
+
+    /**
      * Retrieve a discount by its ID.
      *
      * @param id Discount ID to fetch.

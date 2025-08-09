@@ -76,7 +76,7 @@ public class Sale {
     @JoinColumn(name = "idCliente", nullable = false)
     private Client client;
 
-    @OneToMany(mappedBy = "sale", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "sale", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<SaleDetail> details;
 
     // Getters y setters
