@@ -87,6 +87,9 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         var patterns = new ArrayList<String>();
         patterns.add("/api/auth/**");
+        patterns.add("/uploads/**");
+        patterns.add("api/products/catalog");
+        patterns.add("api/categories/list");
         
         apiLog("Swagger");
         if (! SysSettings.DISABLE_SWAGGER_UI.get(true)) {
