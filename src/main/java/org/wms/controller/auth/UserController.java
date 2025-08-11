@@ -41,6 +41,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.wms.dto.auth.UserDto;
 import org.wms.model.auth.RegisterRequest;
 import org.wms.model.auth.User;
 import org.wms.service.auth.UserService;
@@ -56,19 +57,19 @@ public class UserController {
     private final UserService userService;
     
     @GetMapping("/list")
-    public ResponseEntity<List<User>> listAll() {
+    public ResponseEntity<List<UserDto>> listAll() {
         var entity = userService.listAll();
         return ResponseEntity.ok(entity);
     }
     
     @GetMapping("/listById/{id}")
-    public ResponseEntity<Optional<User>> listById(@PathVariable Long id) {
+    public ResponseEntity<Optional<UserDto>> listById(@PathVariable Long id) {
         var entity = userService.listById(id);
         return ResponseEntity.ok(entity);
     }
     
     @PutMapping("/update/{id}")
-    public ResponseEntity<User> update(@RequestBody RegisterRequest model, @PathVariable Long id) {
+    public ResponseEntity<UserDto> update(@RequestBody RegisterRequest model, @PathVariable Long id) {
         var result = userService.update(model, id);
         return ResponseEntity.ok(result);
     }
