@@ -35,6 +35,8 @@ import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.wms.dto.auth.RoleDto;
+import org.wms.dto.auth.UserDto;
 import org.wms.model.auth.RegisterRequest;
 import org.wms.model.auth.User;
 import org.wms.repository.auth.RoleRepository;
@@ -51,17 +53,22 @@ public class UserService {
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
     
-    public List<User> listAll() {
+    public List<UserDto> listAll() {
         return userRepository.findAll().stream()
                 .filter(User::isStatus)
+                .map((user) -> {
+                    return UserDto.toUserDto(user);
+                })
                 .toList();
     }
     
-    public Optional<User> listById(Long id) {
-        return userRepository.findById(id);
+    public Optional<UserDto> listById(Long id) {
+        return userRepository.findById(id).map((user) -> {
+            return UserDto.toUserDto(user);
+        });
     }
     
-    public User update(RegisterRequest user, Long id) {
+    public UserDto update(RegisterRequest user, Long id) {
         var result = userRepository.findById(id)
                         .orElseThrow(() -> new RuntimeException("Role not found"));
         var role = roleRepository.findById(user.role())
@@ -70,7 +77,7 @@ public class UserService {
         result.setName(user.userName());
         result.setPassword(passwordEncoder.encode(user.password()));
         result.setRol(role);
-        return userRepository.save(result);
+        return UserDto.toUserDto(userRepository.save(result));
     }
     
     public void deactivate(Long id) {

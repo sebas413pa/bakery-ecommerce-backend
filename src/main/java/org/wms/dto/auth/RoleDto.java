@@ -34,6 +34,7 @@ package org.wms.dto.auth;
  * @author wil
  */
 public record RoleDto(
+        long id,
         String name
 ) {
 }
