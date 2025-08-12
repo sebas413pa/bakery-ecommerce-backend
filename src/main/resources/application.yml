@@ -16,6 +16,14 @@ application:
         - PUT
         - PATCH
         - DELETE
+  patterns:
+    - /api/auth/**
+    - /uploads/**
+    - /api/products/catalog
+    - /api/categories/list
+    - /api/clients/create
+    - /api/clients/ByNit/**
+    - /api/sales/create
 
 spring:
   application:
