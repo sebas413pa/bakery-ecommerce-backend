@@ -90,6 +90,11 @@ public class SecurityConfig {
         patterns.add("/uploads/**");
         patterns.add("api/products/catalog");
         patterns.add("api/categories/list");
+
+        patterns.add("/api/clients/create");
+        patterns.add("/api/clients/ByNit/**");
+        
+        patterns.add("api/sales/create");
         
         apiLog("Swagger");
         if (! SysSettings.DISABLE_SWAGGER_UI.get(true)) {
