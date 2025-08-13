@@ -19,6 +19,7 @@ REST para la gestión del sistema.
 - MySQL (MariaDB)
 - Springdoc OpenAPI (Swagger)
 - JUnit 5 + Mockito para tests
+- Docker
 
 ## Configuración
 
@@ -34,6 +35,25 @@ Para compilar y ejecutar WMS-Backend, desde la línea de comandos, se usa la sig
 
 ```shell
 $ ./gradlew bootRun
+```
+
+### Docker
+
+Construir esta API mediante docker.
+
+1. Limpiar
+```shell
+$ ./gradlew clean
+```
+
+2. Construir
+```shell
+$ ./gradlew bootJar
+```
+
+3. Dockerizar
+```shell
+$ docker compose up -d --build
 ```
 
 ### Prerrequisitos

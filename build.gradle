@@ -60,6 +60,14 @@ dependencies {
     testRuntimeOnly(libs.junit)
 }
 
+tasks.named("bootJar") {
+    archiveClassifier = 'boot'
+}
+
+tasks.named("jar") {
+    archiveClassifier = ''
+}
+
 tasks.named('test') {
     useJUnitPlatform()
 }
