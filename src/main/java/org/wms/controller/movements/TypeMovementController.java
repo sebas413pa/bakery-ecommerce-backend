@@ -30,6 +30,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 package org.wms.controller.movements;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
@@ -51,35 +53,56 @@ import org.wms.service.movements.TypeMovementService;
  */
 @RestController
 @RequestMapping("/api/typemovement")
+@Tag(name = "Type Movement", description = "Routes that manage movement types")
 @RequiredArgsConstructor
 public class TypeMovementController {
     
     private final TypeMovementService typeMovementService;
     
+    @Operation(
+            summary = "Gets all movement types",
+            description = "Recover all active movement types"
+    )
     @GetMapping("/list")
     public ResponseEntity<List<TypeMovement>> listAll() {
         var result = typeMovementService.listAll();
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Get a movement type by ID",
+            description = "Recover all active movement types"
+    )
     @GetMapping("/listById/{id}")
     public ResponseEntity<Optional<TypeMovement>> listById(@PathVariable Long id) {
         var result = typeMovementService.listById(id);
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Create movement type",
+            description = "Create a new movement type"
+    )
     @PostMapping("/create")
     public ResponseEntity<TypeMovement> create(@RequestBody TypeMovementDto role) {
         var result = typeMovementService.create(role);
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Update movement type",
+            description = "Update an existing movement type"
+    )
     @PutMapping("/update/{id}")
     public ResponseEntity<TypeMovement> update(@RequestBody TypeMovementDto role, @PathVariable Long id) {
         var result = typeMovementService.update(role, id);
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Delete movement type",
+            description = "Logically delete a movement type"
+    )
     @DeleteMapping("/deactivate/{id}")
     public void deactivate(@PathVariable Long id) {
         typeMovementService.deactivate(id);

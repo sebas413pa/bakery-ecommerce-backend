@@ -30,6 +30,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 package org.wms.controller.auth;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import java.util.Optional;
@@ -53,34 +54,55 @@ import org.wms.service.auth.RoleService;
 @RestController
 @RequestMapping("/api/role")
 @RequiredArgsConstructor
+@Tag(name = "Role", description = "Routes that manage roles")
 public class RoleController {
     
     private final RoleService roleService;
     
+    @Operation(
+            summary = "Gets all roles",
+            description = "Recover all active roles"
+    )
     @GetMapping("/list")
     public ResponseEntity<List<Role>> listAll() {
         var roles = roleService.listAll();
         return ResponseEntity.ok(roles);
     }
     
+    @Operation(
+            summary = "Get a role by ID",
+            description = "Recover all active roles"
+    )
     @GetMapping("/listById/{id}")
     public ResponseEntity<Optional<Role>> listById(@PathVariable Long id) {
         var role = roleService.listById(id);
         return ResponseEntity.ok(role);
     }
     
+    @Operation(
+            summary = "Create role",
+            description = "Create a new role"
+    )
     @PostMapping("/create")
     public ResponseEntity<Role> create(@RequestBody RoleDto role) {
         var result = roleService.create(role);
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Update role",
+            description = "Update an existing role"
+    )
     @PutMapping("/update/{id}")
     public ResponseEntity<Role> update(@RequestBody RoleDto role, @PathVariable Long id) {
         var result = roleService.update(role, id);
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Delete role",
+            description = "Logically delete a role"
+    )
     @DeleteMapping("/deactivate/{id}")
     public void deactivate(@PathVariable Long id) {
         roleService.deactivate(id);

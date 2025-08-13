@@ -30,6 +30,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 package org.wms.controller.inventory;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
@@ -52,34 +54,56 @@ import org.wms.service.inventory.InventoryService;
 @RestController
 @RequestMapping("/api/inventory")
 @RequiredArgsConstructor
+@Tag(name = "User", description = "Routes that manage inventories")
 public class InventoryController {
     
     private final InventoryService inventoryService;
     
+    @Operation(
+            summary = "Gets all inventories",
+            description = "Recover all active inventories"
+    )
     @GetMapping("/list")
     public ResponseEntity<List<Inventory>> listAll() {
         var result = inventoryService.listAll();
         return ResponseEntity.ok(result);
     }
     
+
+    @Operation(
+            summary = "Get a inventory by ID",
+            description = "Recover all active inventories"
+    )
     @GetMapping("/listById/{id}")
     public ResponseEntity<Optional<Inventory>> listById(@PathVariable Long id) {
         var result = inventoryService.listById(id);
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Create inventory",
+            description = "Create a new inventory"
+    )
     @PostMapping("/create")
     public ResponseEntity<Inventory> create(@RequestBody InventoryDto role) {
         var result = inventoryService.create(role);
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Update inventory",
+            description = "Update an existing inventory"
+    )
     @PutMapping("/update/{id}")
     public ResponseEntity<Inventory> update(@RequestBody InventoryDto role, @PathVariable Long id) {
         var result = inventoryService.update(role, id);
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Delete inventory",
+            description = "Logically delete a inventory"
+    )
     @DeleteMapping("/deactivate/{id}")
     public void deactivate(@PathVariable Long id) {
         inventoryService.deactivate(id);
