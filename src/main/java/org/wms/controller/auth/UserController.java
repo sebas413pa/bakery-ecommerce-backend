@@ -30,6 +30,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 package org.wms.controller.auth;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
@@ -43,7 +45,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.wms.dto.auth.UserDto;
 import org.wms.model.auth.RegisterRequest;
-import org.wms.model.auth.User;
 import org.wms.service.auth.UserService;
 
 /**
@@ -52,28 +53,45 @@ import org.wms.service.auth.UserService;
 @RestController
 @RequestMapping("/api/user")
 @RequiredArgsConstructor
+@Tag(name = "User", description = "Routes that manage users")
 public class UserController {
     
     private final UserService userService;
     
+    @Operation(
+            summary = "Gets all users",
+            description = "Recover all active users"
+    )
     @GetMapping("/list")
     public ResponseEntity<List<UserDto>> listAll() {
         var entity = userService.listAll();
         return ResponseEntity.ok(entity);
     }
     
+    @Operation(
+            summary = "Get a user by ID",
+            description = "Recover all active users"
+    )
     @GetMapping("/listById/{id}")
     public ResponseEntity<Optional<UserDto>> listById(@PathVariable Long id) {
         var entity = userService.listById(id);
         return ResponseEntity.ok(entity);
     }
     
+    @Operation(
+            summary = "Update user",
+            description = "Update an existing user"
+    )
     @PutMapping("/update/{id}")
     public ResponseEntity<UserDto> update(@RequestBody RegisterRequest model, @PathVariable Long id) {
         var result = userService.update(model, id);
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Delete user",
+            description = "Logically delete a user"
+    )
     @DeleteMapping("/deactivate/{id}")
     public void deactivate(@PathVariable Long id) {
         userService.deactivate(id);

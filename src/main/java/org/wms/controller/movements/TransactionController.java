@@ -30,6 +30,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 package org.wms.controller.movements;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
@@ -52,34 +54,55 @@ import org.wms.service.movements.TransactionService;
 @RestController
 @RequestMapping("/api/transaction")
 @RequiredArgsConstructor
+@Tag(name = "Transaction", description = "Rutas que gestionan transacciones")
 public class TransactionController {
     
     private final TransactionService transactionService;
     
+    @Operation(
+            summary = "Gets all transacciones",
+            description = "Recover all active transacciones"
+    )
     @GetMapping("/list")
     public ResponseEntity<List<Transaction>> listAll() {
         var result = transactionService.listAll();
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Get a transaccione by ID",
+            description = "Recover all active transacciones"
+    )
     @GetMapping("/listById/{id}")
     public ResponseEntity<Optional<Transaction>> listById(@PathVariable Long id) {
         var result = transactionService.listById(id);
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Create transaccione",
+            description = "Create a new transaccione"
+    )
     @PostMapping("/create")
     public ResponseEntity<Transaction> create(@RequestBody TransactionDto role) {
         var result = transactionService.create(role);
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Update transaccione",
+            description = "Update an existing transaccione"
+    )
     @PutMapping("/update/{id}")
     public ResponseEntity<Transaction> update(@RequestBody TransactionDto role, @PathVariable Long id) {
         var result = transactionService.update(role, id);
         return ResponseEntity.ok(result);
     }
     
+    @Operation(
+            summary = "Delete transaccione",
+            description = "Logically delete a transaccione"
+    )
     @DeleteMapping("/deactivate/{id}")
     public void deactivate(@PathVariable Long id) {
         transactionService.deactivate(id);

@@ -35,6 +35,7 @@ import java.util.Arrays;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpHeaders;
@@ -65,6 +66,7 @@ import static org.wms.core.system.APIUtil.*;
 @EnableWebSecurity
 @RequiredArgsConstructor
 @EnableMethodSecurity
+@EnableConfigurationProperties(ApplicationProperties.class)
 public class SecurityConfig {
     /** Filtro de autenticación*/
     private final JwtAuthFilter jwtAuthFilter;
@@ -74,6 +76,8 @@ public class SecurityConfig {
     private final TokenRepository tokenRepository;
     /* Servicio de CORS */
     private final CorsComponent whitelist;
+
+    private final ApplicationProperties applicationProperties;
     
     /**
      * Método encargado de aplicar los filtros para cada petición HTTP.
@@ -85,11 +89,7 @@ public class SecurityConfig {
      */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        var patterns = new ArrayList<String>();
-        patterns.add("/api/auth/**");
-        patterns.add("/uploads/**");
-        patterns.add("api/products/catalog");
-        patterns.add("api/categories/list");
+        var patterns = new ArrayList<>(applicationProperties.getPatterns());
         
         apiLog("Swagger");
         if (! SysSettings.DISABLE_SWAGGER_UI.get(true)) {
@@ -99,6 +99,12 @@ public class SecurityConfig {
         if (! SysSettings.DISABLE_SWAGGER_API_DOCS.get(true)) {
             patterns.add("/api-docs/**");
             apiLogMore(" * API-DOCS enabled");
+        }
+        if (SysSettings.DEBUG.get(false)) {
+            apiLog("Public routes:");
+            for (String path : patterns) {
+                apiLogMore(" *   " + path);
+            }
         }
         http
                 .csrf(AbstractHttpConfigurer::disable)
