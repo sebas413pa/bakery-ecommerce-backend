@@ -22,6 +22,7 @@ application:
     - /api/products/catalog
     - /api/categories/list
     - /api/clients/create
+    - /api/discounts/list
     - /api/clients/ByNit/**
     - /api/sales/create
 
