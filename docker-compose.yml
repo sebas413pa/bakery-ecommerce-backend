@@ -18,6 +18,8 @@ services:
 
   db:
     image: mariadb:latest
+    env_file:
+      - .env
     environment:
       MYSQL_DATABASE: ${WMS_MARIADB_NAME}
       MYSQL_USER: ${WMS_MARIADB_USERNAME}
