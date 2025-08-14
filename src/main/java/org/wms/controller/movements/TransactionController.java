@@ -45,7 +45,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.wms.dto.movements.TransactionDto;
-import org.wms.model.movements.Transaction;
+import org.wms.dto.movements.TransactionResponseDto;
 import org.wms.service.movements.TransactionService;
 
 /**
@@ -64,7 +64,7 @@ public class TransactionController {
             description = "Recover all active transacciones"
     )
     @GetMapping("/list")
-    public ResponseEntity<List<Transaction>> listAll() {
+    public ResponseEntity<List<TransactionResponseDto>> listAll() {
         var result = transactionService.listAll();
         return ResponseEntity.ok(result);
     }
@@ -74,7 +74,7 @@ public class TransactionController {
             description = "Recover all active transacciones"
     )
     @GetMapping("/listById/{id}")
-    public ResponseEntity<Optional<Transaction>> listById(@PathVariable Long id) {
+    public ResponseEntity<Optional<TransactionResponseDto>> listById(@PathVariable Long id) {
         var result = transactionService.listById(id);
         return ResponseEntity.ok(result);
     }
@@ -84,7 +84,7 @@ public class TransactionController {
             description = "Create a new transaccione"
     )
     @PostMapping("/create")
-    public ResponseEntity<Transaction> create(@RequestBody TransactionDto role) {
+    public ResponseEntity<TransactionResponseDto> create(@RequestBody TransactionDto role) {
         var result = transactionService.create(role);
         return ResponseEntity.ok(result);
     }
@@ -94,7 +94,7 @@ public class TransactionController {
             description = "Update an existing transaccione"
     )
     @PutMapping("/update/{id}")
-    public ResponseEntity<Transaction> update(@RequestBody TransactionDto role, @PathVariable Long id) {
+    public ResponseEntity<TransactionResponseDto> update(@RequestBody TransactionDto role, @PathVariable Long id) {
         var result = transactionService.update(role, id);
         return ResponseEntity.ok(result);
     }

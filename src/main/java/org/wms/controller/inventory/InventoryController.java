@@ -54,7 +54,7 @@ import org.wms.service.inventory.InventoryService;
 @RestController
 @RequestMapping("/api/inventory")
 @RequiredArgsConstructor
-@Tag(name = "User", description = "Routes that manage inventories")
+@Tag(name = "Inventory", description = "Routes that manage inventories")
 public class InventoryController {
     
     private final InventoryService inventoryService;
@@ -64,7 +64,7 @@ public class InventoryController {
             description = "Recover all active inventories"
     )
     @GetMapping("/list")
-    public ResponseEntity<List<Inventory>> listAll() {
+    public ResponseEntity<List<InventoryDto>> listAll() {
         var result = inventoryService.listAll();
         return ResponseEntity.ok(result);
     }
@@ -75,7 +75,7 @@ public class InventoryController {
             description = "Recover all active inventories"
     )
     @GetMapping("/listById/{id}")
-    public ResponseEntity<Optional<Inventory>> listById(@PathVariable Long id) {
+    public ResponseEntity<Optional<InventoryDto>> listById(@PathVariable Long id) {
         var result = inventoryService.listById(id);
         return ResponseEntity.ok(result);
     }
@@ -85,7 +85,7 @@ public class InventoryController {
             description = "Create a new inventory"
     )
     @PostMapping("/create")
-    public ResponseEntity<Inventory> create(@RequestBody InventoryDto role) {
+    public ResponseEntity<InventoryDto> create(@RequestBody InventoryDto role) {
         var result = inventoryService.create(role);
         return ResponseEntity.ok(result);
     }
@@ -95,7 +95,7 @@ public class InventoryController {
             description = "Update an existing inventory"
     )
     @PutMapping("/update/{id}")
-    public ResponseEntity<Inventory> update(@RequestBody InventoryDto role, @PathVariable Long id) {
+    public ResponseEntity<InventoryDto> update(@RequestBody InventoryDto role, @PathVariable Long id) {
         var result = inventoryService.update(role, id);
         return ResponseEntity.ok(result);
     }

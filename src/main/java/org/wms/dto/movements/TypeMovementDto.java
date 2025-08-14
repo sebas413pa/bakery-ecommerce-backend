@@ -34,6 +34,7 @@ package org.wms.dto.movements;
  * @author wil
  */
 public record TypeMovementDto(
+        Long id,
         String name,
         boolean status
 ) {
