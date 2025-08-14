@@ -46,7 +46,7 @@ public class ProductService {
                 .orElseThrow(() -> new RuntimeException("Category not found"));
 
         String fileName = System.currentTimeMillis() + "_" + imageFile.getOriginalFilename();
-        String uploadDir = "uploads/";
+        String uploadDir = "/app/uploads/";
         Path uploadPath = Paths.get(uploadDir);
 
         try {
@@ -101,7 +101,7 @@ public class ProductService {
                     }
                 }
                 String imageName = System.currentTimeMillis() + "_" + imageFile.getOriginalFilename();
-                String uploadDir = "uploads/";
+                String uploadDir = "/app/uploads/";
 
                 File directory = new File(uploadDir);
                 if (!directory.exists()) {
