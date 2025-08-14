@@ -18,6 +18,7 @@ build/
 .sts4-cache
 .DS_Store
 bin/
+uploads/
 !**/src/main/**/bin/
 !**/src/test/**/bin/
 

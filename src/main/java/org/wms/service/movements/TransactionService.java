@@ -35,6 +35,7 @@ import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.wms.dto.movements.TransactionDto;
+import org.wms.dto.movements.TransactionResponseDto;
 import org.wms.model.movements.Transaction;
 import org.wms.repository.inventory.InventoryRepository;
 import org.wms.repository.purchases.PurchaseRepository;
@@ -57,18 +58,20 @@ public class TransactionService {
     private final PurchaseRepository purchaseRepository;
     private final SaleRepository saleRepository;
     
-    public List<Transaction> listAll() {
+    public List<TransactionResponseDto> listAll() {
         return transactionRepository.findAll()
                 .stream()
                 .filter(Transaction::isStatus)
+                .map((val) -> TransactionResponseDto.parse(val))
                 .toList();
     }
 
-    public Optional<Transaction> listById(Long id) {
-        return transactionRepository.findById(id);
+    public Optional<TransactionResponseDto> listById(Long id) {
+        return transactionRepository.findById(id)
+                .map((val) -> TransactionResponseDto.parse(val));
     }
 
-    public Transaction create(TransactionDto model) {
+    public TransactionResponseDto create(TransactionDto model) {
         var inventory = inventoryRepository.findById(model.inventory())
                 .orElseThrow();
         var user = userRepository.findById(model.user())
@@ -93,10 +96,10 @@ public class TransactionService {
                 .user(user)
                 .build();
         
-        return transactionRepository.save(transaction);
+        return TransactionResponseDto.parse(transactionRepository.save(transaction));
     }
 
-    public Transaction update(TransactionDto model, Long id) {
+    public TransactionResponseDto update(TransactionDto model, Long id) {
         var result = transactionRepository.findById(id)
                         .orElseThrow(() -> new RuntimeException("Transaction not found"));
         var inventory = inventoryRepository.findById(model.inventory())
@@ -121,7 +124,7 @@ public class TransactionService {
         result.setTypeMovement(typeMovement);
         result.setUser(user);
         
-        return transactionRepository.save(result);
+        return TransactionResponseDto.parse(transactionRepository.save(result));
     }
 
     public void deactivate(Long id) {

@@ -31,17 +31,32 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package org.wms.dto.inventory;
 
 import java.util.Date;
+import org.wms.dto.movements.ProductDto;
+import org.wms.model.inventory.Inventory;
 
 /**
  *
  * @author wil
  */
 public record InventoryDto(
+        Long id,
         long product,
+        ProductDto myProduct,
         String batch,
         int currentQuantity,
         Date expirationDate,
         boolean status
 ) {
 
+    public static InventoryDto parse(Inventory obj) {
+        return new InventoryDto(
+                obj.getId(),
+                obj.getProduct().getIdProduct(),
+                new ProductDto(obj.getProduct()),
+                obj.getBatch(),
+                obj.getCurrentQuantity(),
+                obj.getExpirationDate(),
+                obj.isStatus()
+        );
+    }
 }

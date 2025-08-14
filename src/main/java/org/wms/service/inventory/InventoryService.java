@@ -49,17 +49,19 @@ public class InventoryService {
     private final InventoryRepository inventoryRepository;
     private final ProductRepository productRepository;
 
-    public List<Inventory> listAll() {
+    public List<InventoryDto> listAll() {
         return inventoryRepository.findAll().stream()
                 .filter(Inventory::isStatus)
+                .map((val) -> InventoryDto.parse(val))
                 .toList();
     }
 
-    public Optional<Inventory> listById(Long id) {
-        return inventoryRepository.findById(id);
+    public Optional<InventoryDto> listById(Long id) {
+        return inventoryRepository.findById(id)
+                .map((val) -> InventoryDto.parse(val) );
     }
 
-    public Inventory create(InventoryDto model) {
+    public InventoryDto create(InventoryDto model) {
         Number idProduct = model.product();
         var product = productRepository.findById(idProduct.intValue())
                 .orElseThrow();
@@ -71,10 +73,10 @@ public class InventoryService {
                 .product(product)
                 .status(true)
                 .build();
-        return inventoryRepository.save(entity);
+        return InventoryDto.parse(inventoryRepository.save(entity));
     }
 
-    public Inventory update(InventoryDto model, Long id) {
+    public InventoryDto update(InventoryDto model, Long id) {
         var result = inventoryRepository.findById(id)
                         .orElseThrow(() -> new RuntimeException("Inventory not found"));
         Number idProduct = model.product();
@@ -85,7 +87,7 @@ public class InventoryService {
         result.setCurrentQuantity(model.currentQuantity());
         result.setExpirationDate(model.expirationDate());
         result.setProduct(product);
-        return inventoryRepository.save(result);
+        return InventoryDto.parse(inventoryRepository.save(result));
     }
 
     public void deactivate(Long id) {
