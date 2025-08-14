@@ -96,6 +96,7 @@ public class ProductController {
             Product product = productService.create(dto, imageFile);
             return ResponseEntity.ok(new ApiResponse<>("Product created successfully", new ProductRequestDto(product)));
         } catch (Exception e) {
+            e.printStackTrace();
             if(e.getMessage().equals("Category not found")){
                 return ResponseEntity.status(404).body(
                         new ApiResponse<>("Category not found")
@@ -103,6 +104,7 @@ public class ProductController {
             }
             return ResponseEntity.badRequest().body(
                     new ApiResponse<>("Failed to create product"));
+
         }
     }
 

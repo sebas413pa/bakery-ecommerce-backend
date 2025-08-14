@@ -31,8 +31,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package org.wms.repository.inventory;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.wms.model.inventory.Inventory;
 import org.wms.model.movements.Product;
+
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -40,4 +44,6 @@ import java.util.List;
  */
 public interface InventoryRepository extends JpaRepository<Inventory, Long> {
     List<Inventory> findByProductAndStatusOrderByExpirationDateAsc(Product product, boolean status);
+    @Query("SELECT COUNT(i) FROM Inventory i WHERE FUNCTION('DATE', i.createdAt) = :date")
+    Long countByDate(@Param("date") LocalDate date);
 }

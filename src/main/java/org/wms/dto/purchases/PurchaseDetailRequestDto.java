@@ -8,7 +8,6 @@ import java.util.Date;
 public class PurchaseDetailRequestDto {
     private Integer idProduct;
     private Integer amount;
-    private String batch;
     private Date expirationDate;
 
     public Integer getIdProduct() {
@@ -25,15 +24,6 @@ public class PurchaseDetailRequestDto {
 
     public void setAmount(Integer amount) {
         this.amount = amount;
-    }
-
-
-    public String getBatch() {
-        return batch;
-    }
-
-    public void setBatch(String batch) {
-        this.batch = batch;
     }
 
     public Date getExpirationDate() {

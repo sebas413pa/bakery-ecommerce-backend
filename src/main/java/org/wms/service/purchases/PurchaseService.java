@@ -30,13 +30,18 @@ import javax.swing.text.html.Option;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
+
+
 @Service
 public class PurchaseService {
+
+
     @Autowired
     private PurchaseRepository purchaseRepository;
     @Autowired
@@ -53,6 +58,8 @@ public class PurchaseService {
     private UserRepository userRepository;
     @Autowired
     private TransactionRepository transactionRepository;
+
+
     @Transactional
     public List<PurchaseBillDto> listAll() {
         return purchaseBillRepository.findAll()
@@ -116,9 +123,14 @@ public class PurchaseService {
             Product product = productRepository.findById(detailDto.getIdProduct())
                             .orElseThrow(()-> new RuntimeException("Product not found"));
 
+            LocalDate today = LocalDate.now();
+            String datePrefix = today.format(DateTimeFormatter.ofPattern("yyyyMMdd"));
+            Long countToday = inventoryRepository.countByDate(today);
+            String batchNumber = String.format("LOT-%s-%03d", datePrefix, countToday + 1);
+
             Inventory newInventory = new Inventory();
             newInventory.setProduct(product);
-            newInventory.setBatch(detailDto.getBatch());
+            newInventory.setBatch(batchNumber);
             newInventory.setExpirationDate(detailDto.getExpirationDate());
             newInventory.setCurrentQuantity(detailDto.getAmount());
             newInventory.setStatus(true);
