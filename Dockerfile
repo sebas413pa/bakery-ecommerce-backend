@@ -1,15 +1,17 @@
-# Usa una imágen base del OpenJDK 17
-FROM openjdk:17-jdk-alpine
+# Usa una imagen base del OpenJDK 21
+FROM openjdk:21-jdk-slim
 
-# Crear un nuevo usuario para ejecutar los microservicios
-RUN addgroup -S spring && adduser -S spring -G spring
+# Crear un usuario para ejecutar la app
+RUN addgroup --system spring && adduser --system --ingroup spring spring
 
-# El nuevo usuario
+# Crear directorio de uploads
+RUN mkdir -p /app/uploads && chown -R spring:spring /app/uploads
+
+# Ejecutar como usuario
 USER spring:spring
 
-# Copiar el ejecuatble '.jar'
-ARG JAR_FILE=build/libs/*.jar
-COPY ${JAR_FILE} app.jar
+# Copiar el jar ya compilado
+COPY build/libs/grupo5-backend-0.0.1-boot.jar /app.jar
 
-# Crear un nuevo usuario para ejecutar los microservicios
-ENTRYPOINT ["java","-jar","/app.jar"]
+# Comando para iniciar la aplicación
+ENTRYPOINT ["java", "-jar", "/app.jar"]
