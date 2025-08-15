@@ -43,12 +43,20 @@ public record UserDto(
         ) {
 
     public static UserDto toUserDto(User current) {
+        if (current == null) {
+            return null;
+        }
+
         var crol = current.getRol();
+        RoleDto rolDto = null;
+        if (crol != null) {
+            rolDto = new RoleDto(crol.getId(), crol.getName());
+        }
+
         return new UserDto(
                 current.getId(),
-                new RoleDto(
-                        crol.getId(),
-                        crol.getName()),
-                current.getName());
+                rolDto,
+                current.getName()
+        );
     }
 }

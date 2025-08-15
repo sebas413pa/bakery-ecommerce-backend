@@ -101,32 +101,13 @@ public class TransactionService {
 
     public TransactionResponseDto update(TransactionDto model, Long id) {
         var result = transactionRepository.findById(id)
-                        .orElseThrow(() -> new RuntimeException("Transaction not found"));
-        var inventory = inventoryRepository.findById(model.inventory())
-                .orElseThrow();
-        var user = userRepository.findById(model.user())
-                .orElseThrow();
-        var typeMovement = movementRepository.findById(model.typeMovement())
-                .orElseThrow();
-        var sale = saleRepository.findById(model.sale())
-                .orElseThrow();
-        var purchase = purchaseRepository.findById(((Number) model.purchase())
-                .intValue())
-                .orElseThrow();
-
+                .orElseThrow(() -> new RuntimeException("Transaction not found"));
         result.setAmount(model.amount());
-        result.setInventory(inventory);
-        result.setMovementDate(model.movementDate());
-        result.setPurchase(purchase);
         result.setReason(model.reason());
-        result.setSale(sale);
-        /*result.setStatus(model.status());*/
-        result.setTypeMovement(typeMovement);
-        result.setUser(user);
-        
+
         return TransactionResponseDto.parse(transactionRepository.save(result));
     }
-
+    
     public void deactivate(Long id) {
         var object = transactionRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Transaction not found"));
