@@ -17,6 +17,10 @@ public class SaleDto {
     }
 
     public SaleDto(Sale sale) {
+        if (sale == null) {
+            return;
+        }
+
         this.idSale = sale.getIdSale();
         this.saleDate = sale.getSaleDate();
         this.total = sale.getTotal();
@@ -36,6 +40,7 @@ public class SaleDto {
                     .toList();
         }
     }
+
 
     // Getters y setters
 

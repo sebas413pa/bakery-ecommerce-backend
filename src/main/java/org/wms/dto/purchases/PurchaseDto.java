@@ -18,10 +18,18 @@ public class PurchaseDto {
     }
 
     public PurchaseDto(Purchase purchase) {
+        if (purchase == null) {
+            return;
+        }
+
         this.idPurchase = purchase.getIdPurchase();
         this.purchaseDate = purchase.getPurchaseDate();
         this.totalAmount = purchase.getTotalAmount();
-        this.provider = new ProviderDto(purchase.getProvider());
+
+        if (purchase.getProvider() != null) {
+            this.provider = new ProviderDto(purchase.getProvider());
+        }
+
         if (purchase.getDetails() != null) {
             this.details = purchase.getDetails().stream()
                     .map(detail -> {
@@ -33,7 +41,6 @@ public class PurchaseDto {
                     })
                     .toList();
         }
-
     }
 
     public Integer getIdPurchase() {
